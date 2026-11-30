@@ -113,10 +113,10 @@
     "href": "desafios/desafio-02/index.html",
     "title": "Desafío 2",
     "section": "",
-    "text": "🚀 Desafío 2\nNuestro segundo desafío.",
+    "text": "TiendaLocal va a salir a producción. Antes de hacerlo, hay que identificar sus principales riesgos, decidir qué amenazas son prioritarias y convencer a la dirección de qué medidas deben implantarse.\nCada pareja es un equipo de seguridad con una misión concreta. Al finalizar, toda la clase habrá construido un mapa de riesgos priorizados.\n\n\n\n\n\n\n\n\nPareja\nEquipo\nMisión\n\n\n\n\n1\nWeb y autenticación\nInvestigar accesos, sesiones y suplantación\n\n\n2\nAPI y base de datos\nInvestigar exposición y manipulación de datos\n\n\n3\nPagos y terceros\nInvestigar pasarela, webhooks y correo\n\n\n4\nAdministración\nInvestigar privilegios y abuso de permisos\n\n\n5 y 7\nChatbot e IA\nInvestigar riesgos del LLM y acceso a pedidos\n\n\n6\nMóvil y backups\nInvestigar tokens, copias y accesos\n\n\n\n\n\n\nBriefing de amenazas 5 minutos\n\nEl escenario (1 min)\n¿Qué elemento de TiendaLocal está en peligro? ¿Dónde está el problema?\nEl ataque (1 min)\nExplicar una amenaza concreta y cómo podría producirse. Identificar su categoría STRIDE.\nEl impacto (1 min)  ¿Qué podría ocurrir si nadie hace nada? ¿Qué activo y propiedad están comprometidos?\nLa defensa (1 min)\nProponer una mitigación y explicar por qué reduciría el riesgo.\nLa pregunta al comité (1 min)\nLanzar una pregunta al resto de la clase para que discuta, cuestione o proponga una alternativa.\n\n\n\n\nMientras un equipo expone, el resto no están simplemente escuchando. Cada una tiene que asumir el papel de comité de seguridad.\nCada pareja recibe inicialmente tres fichas de intervención que puede utilizar durante las exposiciones:\n\n¡OBJECIÓN!\nLa amenaza está mal identificada o no está suficientemente justificada.\n¿Y SI…?\nProponer una variante del ataque que no haya contemplado el equipo.\nMEJORA\nProponer una mitigación alternativa o complementaria.\n\nLa pareja que expone tiene que responder y defender su análisis.\n\n\n\n\n\n\nCriterio\nPuntos\n\n\n\n\nIdentificación correcta de STRIDE\n2\n\n\nAmenaza concreta y técnicamente plausible\n2\n\n\nActivo y propiedad afectados bien identificados\n2\n\n\nMitigación coherente\n2\n\n\nBuena defensa ante las preguntas\n2\n\n\nTotal por pareja\n10\n\n\n\n\n\nAdemás de la puntuación, se otorgarán tres reconocimientos especiales:\n\n🕵️ Threat Hunter: a la pareja que identifique la amenaza más original o menos evidente.\n🧠 Critical Thinker: a la pareja que plantee la mejor objeción o contraargumento.\n🛡️ Security Architect: a la pareja que proponga la mejor medida de mitigación.\n\n\n\n\n\nEn un momento determinado puede ser interrumpida la sesión con algún incidente de seguridad que se deberá resolver por equipos.",
     "crumbs": [
       "🚀 Desafíos",
-      "Desafío 2"
+      "D2 · TiendaLocal"
     ]
   },
   {
@@ -3733,6 +3733,61 @@
       "🧪 Laboratorios",
       "UD3",
       "UD3 · Lab 3 · DFD y STRIDE"
+    ]
+  },
+  {
+    "objectID": "desafios/desafio-02/index.html#misión",
+    "href": "desafios/desafio-02/index.html#misión",
+    "title": "Desafío 2",
+    "section": "",
+    "text": "TiendaLocal va a salir a producción. Antes de hacerlo, hay que identificar sus principales riesgos, decidir qué amenazas son prioritarias y convencer a la dirección de qué medidas deben implantarse.\nCada pareja es un equipo de seguridad con una misión concreta. Al finalizar, toda la clase habrá construido un mapa de riesgos priorizados.\n\n\n\n\n\n\n\n\nPareja\nEquipo\nMisión\n\n\n\n\n1\nWeb y autenticación\nInvestigar accesos, sesiones y suplantación\n\n\n2\nAPI y base de datos\nInvestigar exposición y manipulación de datos\n\n\n3\nPagos y terceros\nInvestigar pasarela, webhooks y correo\n\n\n4\nAdministración\nInvestigar privilegios y abuso de permisos\n\n\n5 y 7\nChatbot e IA\nInvestigar riesgos del LLM y acceso a pedidos\n\n\n6\nMóvil y backups\nInvestigar tokens, copias y accesos",
+    "crumbs": [
+      "🚀 Desafíos",
+      "D2 · TiendaLocal"
+    ]
+  },
+  {
+    "objectID": "desafios/desafio-02/index.html#rondas-de-investigación",
+    "href": "desafios/desafio-02/index.html#rondas-de-investigación",
+    "title": "Desafío 2",
+    "section": "",
+    "text": "Briefing de amenazas 5 minutos\n\nEl escenario (1 min)\n¿Qué elemento de TiendaLocal está en peligro? ¿Dónde está el problema?\nEl ataque (1 min)\nExplicar una amenaza concreta y cómo podría producirse. Identificar su categoría STRIDE.\nEl impacto (1 min)  ¿Qué podría ocurrir si nadie hace nada? ¿Qué activo y propiedad están comprometidos?\nLa defensa (1 min)\nProponer una mitigación y explicar por qué reduciría el riesgo.\nLa pregunta al comité (1 min)\nLanzar una pregunta al resto de la clase para que discuta, cuestione o proponga una alternativa.",
+    "crumbs": [
+      "🚀 Desafíos",
+      "D2 · TiendaLocal"
+    ]
+  },
+  {
+    "objectID": "desafios/desafio-02/index.html#el-resto-de-la-clase-comité-de-seguridad",
+    "href": "desafios/desafio-02/index.html#el-resto-de-la-clase-comité-de-seguridad",
+    "title": "Desafío 2",
+    "section": "",
+    "text": "Mientras un equipo expone, el resto no están simplemente escuchando. Cada una tiene que asumir el papel de comité de seguridad.\nCada pareja recibe inicialmente tres fichas de intervención que puede utilizar durante las exposiciones:\n\n¡OBJECIÓN!\nLa amenaza está mal identificada o no está suficientemente justificada.\n¿Y SI…?\nProponer una variante del ataque que no haya contemplado el equipo.\nMEJORA\nProponer una mitigación alternativa o complementaria.\n\nLa pareja que expone tiene que responder y defender su análisis.",
+    "crumbs": [
+      "🚀 Desafíos",
+      "D2 · TiendaLocal"
+    ]
+  },
+  {
+    "objectID": "desafios/desafio-02/index.html#sistema-de-puntos-y-clasificación",
+    "href": "desafios/desafio-02/index.html#sistema-de-puntos-y-clasificación",
+    "title": "Desafío 2",
+    "section": "",
+    "text": "Criterio\nPuntos\n\n\n\n\nIdentificación correcta de STRIDE\n2\n\n\nAmenaza concreta y técnicamente plausible\n2\n\n\nActivo y propiedad afectados bien identificados\n2\n\n\nMitigación coherente\n2\n\n\nBuena defensa ante las preguntas\n2\n\n\nTotal por pareja\n10\n\n\n\n\n\nAdemás de la puntuación, se otorgarán tres reconocimientos especiales:\n\n🕵️ Threat Hunter: a la pareja que identifique la amenaza más original o menos evidente.\n🧠 Critical Thinker: a la pareja que plantee la mejor objeción o contraargumento.\n🛡️ Security Architect: a la pareja que proponga la mejor medida de mitigación.",
+    "crumbs": [
+      "🚀 Desafíos",
+      "D2 · TiendaLocal"
+    ]
+  },
+  {
+    "objectID": "desafios/desafio-02/index.html#incidente-de-seguridad",
+    "href": "desafios/desafio-02/index.html#incidente-de-seguridad",
+    "title": "Desafío 2",
+    "section": "",
+    "text": "En un momento determinado puede ser interrumpida la sesión con algún incidente de seguridad que se deberá resolver por equipos.",
+    "crumbs": [
+      "🚀 Desafíos",
+      "D2 · TiendaLocal"
     ]
   }
 ]

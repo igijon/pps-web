@@ -58,6 +58,8 @@ website:
         contents:
           - href: desafios/desafio-01/index.qmd
             text: "D1 · Eventia"
+          - href: desafios/desafio-02/index.qmd
+            text: "D2 · TiendaLocal"
 
 
       - href: proyecto-final/index.qmd

@@ -2,6 +2,84 @@
 title: "Desafío 2"
 ---
 
-# 🚀 Desafío 2
+# 🚀 Desafío 2: Tienda Local
 
-Nuestro segundo desafío.
+## Misión
+
+TiendaLocal va a salir a producción. Antes de hacerlo, hay que identificar sus principales riesgos, decidir qué amenazas son prioritarias y convencer a la dirección de qué medidas deben implantarse.
+
+Cada pareja es un equipo de seguridad con una misión concreta. Al finalizar, toda la clase habrá construido un mapa de riesgos priorizados.
+
+| Pareja | Equipo | Misión |
+|---|---|---|
+| 1 | Web y autenticación | Investigar accesos, sesiones y suplantación |
+| 2 | API y base de datos | Investigar exposición y manipulación de datos |
+| 3 | Pagos y terceros | Investigar pasarela, webhooks y correo |
+| 4 | Administración | Investigar privilegios y abuso de permisos |
+| 5 y 7 | Chatbot e IA | Investigar riesgos del LLM y acceso a pedidos |
+| 6 | Móvil y backups | Investigar tokens, copias y accesos |
+
+## 6 rondas de investigación
+
+Briefing de amenazas
+5 minutos
+
+1. **El escenario (1 min)**
+   
+   ¿Qué elemento de TiendaLocal está en peligro? ¿Dónde está el problema?
+2. **El ataque (1 min)**
+   
+   Explicar una amenaza concreta y cómo podría producirse. Identificar su categoría STRIDE.
+3. **El impacto (1 min)
+   **
+   ¿Qué podría ocurrir si nadie hace nada? ¿Qué activo y propiedad están comprometidos?
+4. **La defensa (1 min)**
+   
+   Proponer una mitigación y explicar por qué reduciría el riesgo.
+5. **La pregunta al comité (1 min)**
+   
+   Lanzar una pregunta al resto de la clase para que discuta, cuestione o proponga una alternativa.
+
+## El resto de la clase: comité de seguridad
+
+Mientras un equipo expone, el resto no están simplemente escuchando. Cada una tiene que asumir el papel de comité de seguridad.
+
+Cada pareja recibe inicialmente tres fichas de intervención que puede utilizar durante las exposiciones:
+
+
+- **¡OBJECIÓN!**
+
+    La amenaza está mal identificada o no está suficientemente justificada.
+
+- **¿Y SI…?**
+
+    Proponer una variante del ataque que no haya contemplado el equipo.
+
+- **MEJORA**
+
+   Proponer una mitigación alternativa o complementaria.
+
+La pareja que expone tiene que responder y defender su análisis.
+
+## Sistema de puntos y clasificación
+
+| Criterio | Puntos |
+|---|---:|
+| Identificación correcta de STRIDE | 2 |
+| Amenaza concreta y técnicamente plausible | 2 |
+| Activo y propiedad afectados bien identificados | 2 |
+| Mitigación coherente | 2 |
+| Buena defensa ante las preguntas | 2 |
+| **Total por pareja** | **10** |
+
+### Reconocimientos especiales
+
+Además de la puntuación, se otorgarán tres reconocimientos especiales:
+
+- 🕵️ **Threat Hunter:** a la pareja que identifique la amenaza más original o menos evidente.
+- 🧠 **Critical Thinker:** a la pareja que plantee la mejor objeción o contraargumento.
+- 🛡️ **Security Architect:** a la pareja que proponga la mejor medida de mitigación.
+
+## Incidente de seguridad
+
+En un momento determinado puede ser interrumpida la sesión con algún incidente de seguridad que se deberá resolver por equipos.
