@@ -73,6 +73,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../../styles.css">
@@ -253,6 +256,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">UD3 · Lab 2 · Desmontar escenarios</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud3/lab3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD3 · Lab 3 ·</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -349,6 +358,52 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#matriz-de-riesgo-33" id="toc-matriz-de-riesgo-33" class="nav-link" data-scroll-target="#matriz-de-riesgo-33">Matriz de riesgo 3×3</a></li>
   </ul></li>
   <li><a href="#qué-se-hace-con-un-riesgo-adelanto" id="toc-qué-se-hace-con-un-riesgo-adelanto" class="nav-link" data-scroll-target="#qué-se-hace-con-un-riesgo-adelanto">Qué se hace con un riesgo (adelanto)</a></li>
+  </ul></li>
+  <li><a href="#características-de-la-aplicación-y-superficie-de-ataque" id="toc-características-de-la-aplicación-y-superficie-de-ataque" class="nav-link" data-scroll-target="#características-de-la-aplicación-y-superficie-de-ataque">🐳 Características de la aplicación y superficie de ataque</a>
+  <ul class="collapse">
+  <li><a href="#características-que-condicionan-el-riesgo" id="toc-características-que-condicionan-el-riesgo" class="nav-link" data-scroll-target="#características-que-condicionan-el-riesgo">Características que condicionan el riesgo</a></li>
+  <li><a href="#superficie-de-ataque" id="toc-superficie-de-ataque" class="nav-link" data-scroll-target="#superficie-de-ataque">Superficie de ataque</a>
+  <ul class="collapse">
+  <li><a href="#tipos-de-superficie" id="toc-tipos-de-superficie" class="nav-link" data-scroll-target="#tipos-de-superficie">Tipos de superficie</a></li>
+  <li><a href="#reducir-la-superficie" id="toc-reducir-la-superficie" class="nav-link" data-scroll-target="#reducir-la-superficie">Reducir la superficie</a></li>
+  </ul></li>
+  <li><a href="#fronteras-de-confianza" id="toc-fronteras-de-confianza" class="nav-link" data-scroll-target="#fronteras-de-confianza">Fronteras de confianza</a></li>
+  <li><a href="#el-diagrama-de-flujo-de-datos-dfd" id="toc-el-diagrama-de-flujo-de-datos-dfd" class="nav-link" data-scroll-target="#el-diagrama-de-flujo-de-datos-dfd">El diagrama de flujo de datos (DFD)</a>
+  <ul class="collapse">
+  <li><a href="#reglas-básicas" id="toc-reglas-básicas" class="nav-link" data-scroll-target="#reglas-básicas">Reglas básicas</a></li>
+  <li><a href="#cómo-dibujarlo-paso-a-paso" id="toc-cómo-dibujarlo-paso-a-paso" class="nav-link" data-scroll-target="#cómo-dibujarlo-paso-a-paso">Cómo dibujarlo, paso a paso</a></li>
+  </ul></li>
+  <li><a href="#la-aplicación-reservabiblio" id="toc-la-aplicación-reservabiblio" class="nav-link" data-scroll-target="#la-aplicación-reservabiblio">La aplicación: ReservaBiblio</a>
+  <ul class="collapse">
+  <li><a href="#paso-0-leer-la-descripción-y-subrayar" id="toc-paso-0-leer-la-descripción-y-subrayar" class="nav-link" data-scroll-target="#paso-0-leer-la-descripción-y-subrayar">Paso 0: leer la descripción y subrayar</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#paso-1-las-entidades-externas" id="toc-paso-1-las-entidades-externas" class="nav-link" data-scroll-target="#paso-1-las-entidades-externas">Paso 1: las entidades externas</a></li>
+  <li><a href="#paso-2-los-procesos" id="toc-paso-2-los-procesos" class="nav-link" data-scroll-target="#paso-2-los-procesos">Paso 2: los procesos</a>
+  <ul class="collapse">
+  <li><a href="#paso-3-los-almacenes-de-datos" id="toc-paso-3-los-almacenes-de-datos" class="nav-link" data-scroll-target="#paso-3-los-almacenes-de-datos">Paso 3: los almacenes de datos</a></li>
+  <li><a href="#paso-4-los-flujos-de-datos" id="toc-paso-4-los-flujos-de-datos" class="nav-link" data-scroll-target="#paso-4-los-flujos-de-datos">Paso 4: los flujos de datos</a></li>
+  </ul></li>
+  <li><a href="#paso-5-las-fronteras-de-confianza" id="toc-paso-5-las-fronteras-de-confianza" class="nav-link" data-scroll-target="#paso-5-las-fronteras-de-confianza">Paso 5: las fronteras de confianza</a>
+  <ul class="collapse">
+  <li><a href="#paso-6-los-puntos-de-entrada" id="toc-paso-6-los-puntos-de-entrada" class="nav-link" data-scroll-target="#paso-6-los-puntos-de-entrada">Paso 6: los puntos de entrada</a></li>
+  <li><a href="#paso-7-numerar-revisar-y-recorrer-un-caso-de-uso" id="toc-paso-7-numerar-revisar-y-recorrer-un-caso-de-uso" class="nav-link" data-scroll-target="#paso-7-numerar-revisar-y-recorrer-un-caso-de-uso">Paso 7: numerar, revisar y recorrer un caso de uso</a>
+  <ul class="collapse">
+  <li><a href="#numerar" id="toc-numerar" class="nav-link" data-scroll-target="#numerar">Numerar</a></li>
+  <li><a href="#recorrer-un-caso-de-uso" id="toc-recorrer-un-caso-de-uso" class="nav-link" data-scroll-target="#recorrer-un-caso-de-uso">Recorrer un caso de uso</a></li>
+  </ul></li>
+  <li><a href="#lista-de-comprobación-final" id="toc-lista-de-comprobación-final" class="nav-link" data-scroll-target="#lista-de-comprobación-final">Lista de comprobación final</a></li>
+  <li><a href="#errores-frecuentes" id="toc-errores-frecuentes" class="nav-link" data-scroll-target="#errores-frecuentes">Errores frecuentes</a></li>
+  </ul></li>
+  <li><a href="#threat-modeling-con-sride" id="toc-threat-modeling-con-sride" class="nav-link" data-scroll-target="#threat-modeling-con-sride">🈚️ Threat modeling con SRIDE</a>
+  <ul class="collapse">
+  <li><a href="#dónde-estamos" id="toc-dónde-estamos" class="nav-link" data-scroll-target="#dónde-estamos">Dónde estamos</a></li>
+  <li><a href="#qué-es-el-modelado-de-amenazas" id="toc-qué-es-el-modelado-de-amenazas" class="nav-link" data-scroll-target="#qué-es-el-modelado-de-amenazas">Qué es el modelado de amenazas</a></li>
+  <li><a href="#stride" id="toc-stride" class="nav-link" data-scroll-target="#stride">STRIDE</a></li>
+  <li><a href="#stride-por-elemento" id="toc-stride-por-elemento" class="nav-link" data-scroll-target="#stride-por-elemento">STRIDE por elemento</a></li>
+  <li><a href="#cómo-redactar-una-buena-amenaza" id="toc-cómo-redactar-una-buena-amenaza" class="nav-link" data-scroll-target="#cómo-redactar-una-buena-amenaza">Cómo redactar una buena amenaza</a></li>
+  <li><a href="#cómo-se-encuentran-las-amenazas" id="toc-cómo-se-encuentran-las-amenazas" class="nav-link" data-scroll-target="#cómo-se-encuentran-las-amenazas">Cómo se encuentran las amenazas</a></li>
+  <li><a href="#primeras-ideas-de-mitigación" id="toc-primeras-ideas-de-mitigación" class="nav-link" data-scroll-target="#primeras-ideas-de-mitigación">Primeras ideas de mitigación</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -1311,6 +1366,1160 @@ Tip
 <p>Preparados para el <a href="https://igijon.github.io/pps-web/laboratorios/ud3/lab2.html">Laboratorio 2</a></p>
 </div>
 </div>
+</section>
+</section>
+<section id="características-de-la-aplicación-y-superficie-de-ataque" class="level1">
+<h1>🐳 Características de la aplicación y superficie de ataque</h1>
+<section id="características-que-condicionan-el-riesgo" class="level2">
+<h2 class="anchored" data-anchor-id="características-que-condicionan-el-riesgo">Características que condicionan el riesgo</h2>
+<p>Dos aplicaciones con la misma tecnología pueden tener riesgos muy distintos. Lo que cambia es su <strong>contexto</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>Qué preguntarse</th>
+<th>Por qué importa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tipo de aplicación</strong></td>
+<td>¿Web, móvil, API, escritorio, con IA?</td>
+<td>Cada tipo tiene sus propios vectores (por ejemplo, una app móvil puede analizarse en el dispositivo del atacante)</td>
+</tr>
+<tr class="even">
+<td><strong>Exposición</strong></td>
+<td>¿Accesible desde internet o solo desde la red interna?</td>
+<td>Internet significa 24/7 y atacantes de cualquier lugar</td>
+</tr>
+<tr class="odd">
+<td><strong>Datos que trata</strong></td>
+<td>¿Personales, financieros, de salud, públicos?</td>
+<td>Determina el impacto y las obligaciones legales</td>
+</tr>
+<tr class="even">
+<td><strong>Usuarios y roles</strong></td>
+<td>¿Anónimos, registrados, administradores, otras máquinas?</td>
+<td>Cada rol es una posible vía de abuso o escalada de privilegios</td>
+</tr>
+<tr class="odd">
+<td><strong>Tecnología y dependencias</strong></td>
+<td>¿Qué lenguajes, frameworks y librerías de terceros usa?</td>
+<td>Cada dependencia hereda sus vulnerabilidades</td>
+</tr>
+<tr class="even">
+<td><strong>Terceros e integraciones</strong></td>
+<td>¿Qué servicios externos usa?</td>
+<td>Se confía en sistemas que no controlamos</td>
+</tr>
+<tr class="odd">
+<td><strong>Entorno de despliegue</strong></td>
+<td>¿Nube, servidor propio, contenedores?</td>
+<td>Define quién protege qué y cuántos puntos únicos de fallo hay</td>
+</tr>
+<tr class="even">
+<td><strong>Equipo y ciclo de vida</strong></td>
+<td>¿Quién la mantiene? ¿Con qué frecuencia se despliega?</td>
+<td>Un equipo pequeño y sin proceso suele tardar más en detectar y corregir</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="superficie-de-ataque" class="level2">
+<h2 class="anchored" data-anchor-id="superficie-de-ataque">Superficie de ataque</h2>
+<blockquote class="blockquote">
+<p><strong>Superficie de ataque:</strong> el conjunto de todos los puntos por los que un atacante podría <strong>intentar entrar, extraer datos o interactuar</strong> con el sistema.</p>
+</blockquote>
+<p>Es el “mapa de todas las puertas y ventanas”. Cada punto concreto se llama <strong>punto de entrada</strong>.</p>
+<p><strong>Relación con lo anterior:</strong></p>
+<ul>
+<li>Un <strong>vector</strong> es <strong>un camino</strong> concreto.</li>
+<li>La <strong>superficie</strong> es <strong>el conjunto de todos los vectores posibles</strong>.</li>
+</ul>
+<section id="tipos-de-superficie" class="level3">
+<h3 class="anchored" data-anchor-id="tipos-de-superficie">Tipos de superficie</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Qué incluye</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>De red y aplicación</strong></td>
+<td>Lo accesible por red</td>
+<td>Formularios, endpoints de la API, puertos abiertos, webhooks</td>
+</tr>
+<tr class="even">
+<td><strong>De software</strong></td>
+<td>Código y componentes</td>
+<td>Dependencias, librerías, contenedores, imágenes base</td>
+</tr>
+<tr class="odd">
+<td><strong>Humana</strong></td>
+<td>Las personas</td>
+<td><em>Phishing</em>, ingeniería social, empleados con acceso excesivo</td>
+</tr>
+<tr class="even">
+<td><strong>Física</strong></td>
+<td>Acceso material</td>
+<td>Equipos, servidores, dispositivos robados</td>
+</tr>
+<tr class="odd">
+<td><strong>De cadena de suministro</strong></td>
+<td>Lo que usamos para construir y desplegar</td>
+<td>Repositorios, pipelines, proveedores</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reducir-la-superficie" class="level3">
+<h3 class="anchored" data-anchor-id="reducir-la-superficie">Reducir la superficie</h3>
+<p>El mejor control es <strong>no tener la puerta</strong>. Algunos principios:</p>
+<ul>
+<li><strong>Desactivar</strong> lo que no se usa (endpoints, puertos, funciones, cuentas).</li>
+<li><strong>Minimizar</strong> privilegios y datos expuestos.</li>
+<li><strong>Restringir</strong> el acceso a lo sensible (por ejemplo, no exponer a internet un panel que solo usa el personal).</li>
+<li><strong>Reducir</strong> dependencias y terceros innecesarios.</li>
+</ul>
+</section>
+</section>
+<section id="fronteras-de-confianza" class="level2">
+<h2 class="anchored" data-anchor-id="fronteras-de-confianza">Fronteras de confianza</h2>
+<blockquote class="blockquote">
+<p><strong>Frontera de confianza:</strong> el límite donde los datos o el control pasan de una zona con un <strong>nivel de confianza</strong> a otra con un nivel distinto.</p>
+</blockquote>
+<p>Ejemplos: de internet al servidor; de la aplicación a la base de datos; de nuestro sistema a un servicio de terceros.</p>
+<p><strong>Regla práctica:</strong> cada vez que algo <strong>cruza una frontera de confianza</strong>, hay que <strong>verificarlo</strong> (¿quién eres? ¿tienes permiso? ¿esto es válido?). Nunca debemos confiar en lo que llega del lado menos confiable, incluido lo que envía nuestra propia aplicación móvil o nuestro propio navegador.</p>
+</section>
+<section id="el-diagrama-de-flujo-de-datos-dfd" class="level2">
+<h2 class="anchored" data-anchor-id="el-diagrama-de-flujo-de-datos-dfd">El diagrama de flujo de datos (DFD)</h2>
+<p>Un DFD muestra <strong>cómo se mueven los datos</strong> por el sistema. Usa cinco elementos:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Símbolo habitual</th>
+<th>Qué representa</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Entidad externa</strong></td>
+<td>Rectángulo</td>
+<td>Alguien o algo <strong>fuera de nuestro control</strong> que interactúa con el sistema</td>
+<td>Cliente, pasarela de pago</td>
+</tr>
+<tr class="even">
+<td><strong>Proceso</strong></td>
+<td>Círculo</td>
+<td>Algo que <strong>ejecuta código</strong> y transforma o mueve datos</td>
+<td>API REST, web, chatbot</td>
+</tr>
+<tr class="odd">
+<td><strong>Almacén de datos</strong></td>
+<td>Dos líneas paralelas (o cilindro)</td>
+<td>Donde <strong>se guardan</strong> datos</td>
+<td>Base de datos, copias</td>
+</tr>
+<tr class="even">
+<td><strong>Flujo de datos</strong></td>
+<td>Flecha</td>
+<td>Datos que se mueven de un elemento a otro</td>
+<td>Petición de login</td>
+</tr>
+<tr class="odd">
+<td><strong>Frontera de confianza</strong></td>
+<td>Línea discontinua</td>
+<td>Límite entre zonas de distinta confianza</td>
+<td>Internet ↔︎ servidor</td>
+</tr>
+</tbody>
+</table>
+<section id="reglas-básicas" class="level3">
+<h3 class="anchored" data-anchor-id="reglas-básicas">Reglas básicas</h3>
+<ol type="1">
+<li>Los datos <strong>solo se mueven entre elementos conectados por un flujo</strong>. Dos almacenes no se hablan directamente: hace falta un proceso entre ambos.</li>
+<li><strong>Etiquetad cada flujo</strong> con el dato que transporta (“credenciales”, “pedido”, “importe”).</li>
+<li>Dibujad la flecha en la dirección en que <strong>se envía el dato</strong>. Si la respuesta también transporta datos sensibles, usad una flecha doble.</li>
+<li><strong>Nivel de detalle:</strong> ni tres cajas ni cada clase del código. Un buen DFD tiene <strong>entre 8 y 15 elementos</strong>.</li>
+<li><strong>Numerad todo</strong> (E1, E2…; P1, P2…; S1…; F1, F2…; TB1…).</li>
+</ol>
+</section>
+<section id="cómo-dibujarlo-paso-a-paso" class="level3">
+<h3 class="anchored" data-anchor-id="cómo-dibujarlo-paso-a-paso">Cómo dibujarlo, paso a paso</h3>
+<ol type="1">
+<li>Listad las <strong>entidades externas</strong> (quién usa o conecta con el sistema).</li>
+<li>Listad los <strong>procesos</strong> (los componentes que ejecutan lógica).</li>
+<li>Listad los <strong>almacenes</strong> (dónde se guardan los datos).</li>
+<li>Dibujad los <strong>flujos</strong> y etiquetadlos.</li>
+<li>Trazad las <strong>fronteras de confianza</strong>.</li>
+<li>Marcad los <strong>puntos de entrada</strong> (por ejemplo, con una estrella). ::: {.callout-tip} ## Herramientas Valen papel y pizarra. Si queréis una herramienta, <strong>diagrams.net</strong> (antes draw.io) es gratuita. Si en la sesión 5 vais a usar <strong>OWASP Threat Dragon</strong>, podéis dibujar el DFD directamente en ella. :::</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="la-aplicación-reservabiblio" class="level2">
+<h2 class="anchored" data-anchor-id="la-aplicación-reservabiblio">La aplicación: ReservaBiblio</h2>
+<p>La biblioteca de un instituto quiere que el alumnado pueda reservar libros por internet. Funciona así:</p>
+<ol type="1">
+<li>El <strong>alumnado</strong> entra en la web de la biblioteca desde su navegador e <strong>inicia sesión</strong> con su usuario y contraseña.</li>
+<li>Desde la web <strong>busca libros</strong> en el catálogo y <strong>solicita una reserva</strong>.</li>
+<li>El catálogo y las reservas se guardan en una <strong>base de datos</strong>. Las cuentas de usuario (con la contraseña cifrada) se guardan en <strong>otra</strong>.</li>
+<li>La <strong>bibliotecaria</strong> también inicia sesión en la misma web. Con su cuenta puede <strong>marcar préstamos y devoluciones</strong>.</li>
+<li>Cuando un libro reservado está disponible, la aplicación envía un <strong>correo de aviso</strong> al alumno a través de un <strong>servicio de correo externo</strong> (un tercero).</li>
+</ol>
+<section id="paso-0-leer-la-descripción-y-subrayar" class="level3">
+<h3 class="anchored" data-anchor-id="paso-0-leer-la-descripción-y-subrayar">Paso 0: leer la descripción y subrayar</h3>
+<p>Antes de dibujar nada, leed la descripción y <strong>subrayad con tres colores</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Color</th>
+<th>Qué buscar</th>
+<th>En ReservaBiblio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>🟦 <strong>Personas y sistemas externos</strong></td>
+<td>Quién usa o se conecta con el sistema</td>
+<td>alumnado, bibliotecaria, servicio de correo</td>
+</tr>
+<tr class="even">
+<td>🟩 <strong>Cosas que “hacen algo”</strong></td>
+<td>Lógica que se ejecuta</td>
+<td>iniciar sesión, buscar y reservar, marcar préstamos, enviar avisos</td>
+</tr>
+<tr class="odd">
+<td>🟨 <strong>Cosas donde “se guarda algo”</strong></td>
+<td>Datos que persisten</td>
+<td>cuentas de usuario, catálogo y reservas</td>
+</tr>
+</tbody>
+</table>
+<p>Los <strong>verbos</strong> de la descripción os darán los <strong>flujos</strong> (iniciar sesión, buscar, reservar, marcar, enviar).</p>
+</section>
+</section>
+</section>
+<section id="paso-1-las-entidades-externas" class="level1">
+<h1>Paso 1: las entidades externas</h1>
+<blockquote class="blockquote">
+<p><strong>Entidad externa:</strong> alguien o algo <strong>fuera de nuestro control</strong> que interactúa con el sistema.</p>
+</blockquote>
+<p><strong>Cómo decidirlo:</strong> ¿lo controlamos nosotros? Si no, es una entidad externa. Aunque sea de confianza o sea un compañero.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Entidad</th>
+<th>¿Por qué es externa?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E1</strong></td>
+<td>Alumno/a</td>
+<td>Usa el sistema desde su propio dispositivo</td>
+</tr>
+<tr class="even">
+<td><strong>E2</strong></td>
+<td>Bibliotecaria</td>
+<td>Usa el sistema desde su equipo; es una persona, no código nuestro</td>
+</tr>
+<tr class="odd">
+<td><strong>E3</strong></td>
+<td>Servicio de correo</td>
+<td>Servicio de un tercero; no controlamos cómo funciona</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagrama tras el paso 1</strong> (solo entidades, rectángulos):</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="paso-2-los-procesos" class="level1">
+<h1>Paso 2: los procesos</h1>
+<blockquote class="blockquote">
+<p><strong>Proceso:</strong> algo que <strong>ejecuta código</strong> y transforma, comprueba o mueve datos.</p>
+</blockquote>
+<p><strong>Cómo decidirlo:</strong> ¿hay lógica que se ejecuta? Entonces es un proceso. No dibujéis un proceso por cada función del código: agrupad en <strong>bloques con sentido</strong>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Proceso</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>P1</strong></td>
+<td>Autenticación</td>
+<td>Comprueba usuario y contraseña, y decide qué rol tiene la persona</td>
+</tr>
+<tr class="even">
+<td><strong>P2</strong></td>
+<td>Catálogo y reservas</td>
+<td>Busca libros, gestiona reservas y préstamos, y avisa por correo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagrama tras el paso 2</strong> (se añaden los procesos, con forma redondeada):</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+  P1(["P1 Autenticación"])
+  P2(["P2 Catálogo y reservas"])
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<section id="paso-3-los-almacenes-de-datos" class="level2">
+<h2 class="anchored" data-anchor-id="paso-3-los-almacenes-de-datos">Paso 3: los almacenes de datos</h2>
+<blockquote class="blockquote">
+<p><strong>Almacén de datos:</strong> el lugar donde <strong>se guardan</strong> datos de forma persistente.</p>
+</blockquote>
+<p><strong>Cómo decidirlo:</strong> ¿solo guarda datos y no ejecuta lógica? Entonces es un almacén.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Almacén</th>
+<th>Qué guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S1</strong></td>
+<td>Base de datos de usuarios</td>
+<td>Cuentas, roles y contraseñas (cifradas)</td>
+</tr>
+<tr class="even">
+<td><strong>S2</strong></td>
+<td>Base de datos de catálogo y reservas</td>
+<td>Libros, reservas, préstamos</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagrama tras el paso 3</strong> (se añaden los almacenes, con forma de cilindro):</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+  P1(["P1 Autenticación"])
+  P2(["P2 Catálogo y reservas"])
+  S1[("S1 Usuarios")]
+  S2[("S2 Catálogo y reservas")]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="paso-4-los-flujos-de-datos" class="level2">
+<h2 class="anchored" data-anchor-id="paso-4-los-flujos-de-datos">Paso 4: los flujos de datos</h2>
+<blockquote class="blockquote">
+<p><strong>Flujo de datos:</strong> datos que <strong>se mueven</strong> de un elemento a otro. <strong>Se etiqueta siempre</strong> con el dato que transporta.</p>
+</blockquote>
+<p><strong>Cómo encontrarlos:</strong> seguid la descripción <strong>frase a frase</strong>. Casi cada verbo es un flujo.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Origen → Destino</th>
+<th>Dato que transporta</th>
+<th>De la descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>F1</strong></td>
+<td>E1 → P1</td>
+<td>Credenciales (usuario y contraseña)</td>
+<td>“inicia sesión”</td>
+</tr>
+<tr class="even">
+<td><strong>F2</strong></td>
+<td>P1 ↔︎ S1</td>
+<td>Consulta de usuario y contraseña cifrada</td>
+<td>comprueba la cuenta</td>
+</tr>
+<tr class="odd">
+<td><strong>F3</strong></td>
+<td>P1 → P2</td>
+<td>Identidad y rol del usuario ya validado</td>
+<td>pasa a usar la aplicación</td>
+</tr>
+<tr class="even">
+<td><strong>F4</strong></td>
+<td>E1 → P2</td>
+<td>Búsquedas y solicitudes de reserva</td>
+<td>“busca libros y solicita una reserva”</td>
+</tr>
+<tr class="odd">
+<td><strong>F5</strong></td>
+<td>P2 ↔︎ S2</td>
+<td>Consulta y escritura de libros y reservas</td>
+<td>“se guardan en una base de datos”</td>
+</tr>
+<tr class="even">
+<td><strong>F6</strong></td>
+<td>E2 → P1</td>
+<td>Credenciales de la bibliotecaria</td>
+<td>“también inicia sesión”</td>
+</tr>
+<tr class="odd">
+<td><strong>F7</strong></td>
+<td>E2 → P2</td>
+<td>Órdenes de préstamo y devolución</td>
+<td>“marcar préstamos y devoluciones”</td>
+</tr>
+<tr class="even">
+<td><strong>F8</strong></td>
+<td>P2 → E3</td>
+<td>Dirección de correo y texto del aviso</td>
+<td>“envía un correo de aviso”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagrama tras el paso 4</strong> (se añaden las flechas, <strong>todas etiquetadas</strong>):</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+  P1(["P1 Autenticación"])
+  P2(["P2 Catálogo y reservas"])
+  S1[("S1 Usuarios")]
+  S2[("S2 Catálogo y reservas")]
+  E1 --&gt;|"F1 credenciales"| P1
+  P1 &lt;--&gt;|"F2 consulta de usuario"| S1
+  P1 --&gt;|"F3 identidad y rol"| P2
+  E1 --&gt;|"F4 búsquedas y reservas"| P2
+  P2 &lt;--&gt;|"F5 libros y reservas"| S2
+  E2 --&gt;|"F6 credenciales"| P1
+  E2 --&gt;|"F7 préstamos y devoluciones"| P2
+  P2 --&gt;|"F8 aviso por correo"| E3
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Por qué hay flechas dobles
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En F2 y F5, los datos viajan <strong>en los dos sentidos</strong> de forma relevante: se pide algo y se devuelve algo sensible (el hash de la contraseña, los datos de las reservas). Por eso se dibujan con flecha doble. En los demás flujos, el dato importante va en un solo sentido.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="paso-5-las-fronteras-de-confianza" class="level1">
+<h1>Paso 5: las fronteras de confianza</h1>
+<blockquote class="blockquote">
+<p><strong>Frontera de confianza:</strong> el límite donde los datos pasan de una zona a otra con <strong>distinto nivel de confianza</strong>.</p>
+</blockquote>
+<p><strong>Cómo encontrarlas:</strong> preguntad <em>“¿dónde cambia quién controla las cosas o cuánto nos fiamos?”</em> En un DFD sencillo suelen aparecer tres:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Separa…</th>
+<th>Flujos que la cruzan</th>
+<th>¿Qué habría que verificar al cruzarla?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>TB1</strong></td>
+<td>Internet y dispositivos de usuarios ↔︎ servidor de la biblioteca</td>
+<td>F1, F4, F6, F7</td>
+<td>Quién es la persona, si tiene permiso, si lo que envía es válido</td>
+</tr>
+<tr class="even">
+<td><strong>TB2</strong></td>
+<td>Aplicación ↔︎ zona de datos</td>
+<td>F2, F5</td>
+<td>Que solo la aplicación accede, con los permisos mínimos</td>
+</tr>
+<tr class="odd">
+<td><strong>TB3</strong></td>
+<td>Nuestro sistema ↔︎ servicio de terceros</td>
+<td>F8</td>
+<td>Qué datos enviamos (solo los necesarios) y que el envío sea seguro</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diagrama tras el paso 5</strong> (las zonas se dibujan como recuadros; cada flecha que sale de un recuadro cruza una frontera):</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  subgraph ZNC["Zona no confiable: internet y dispositivos de usuarios"]
+    E1["E1 Alumno/a"]
+    E2["E2 Bibliotecaria"]
+  end
+  subgraph ZSRV["Servidor de la biblioteca"]
+    P1(["P1 Autenticación"])
+    P2(["P2 Catálogo y reservas"])
+    subgraph ZDAT["Zona de datos"]
+      S1[("S1 Usuarios")]
+      S2[("S2 Catálogo y reservas")]
+    end
+  end
+  subgraph ZTER["Tercero"]
+    E3["E3 Servicio de correo"]
+  end
+  E1 --&gt;|"F1 credenciales"| P1
+  P1 &lt;--&gt;|"F2 consulta de usuario"| S1
+  P1 --&gt;|"F3 identidad y rol"| P2
+  E1 --&gt;|"F4 búsquedas y reservas"| P2
+  P2 &lt;--&gt;|"F5 libros y reservas"| S2
+  E2 --&gt;|"F6 credenciales"| P1
+  E2 --&gt;|"F7 préstamos y devoluciones"| P2
+  P2 --&gt;|"F8 aviso por correo"| E3
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Cómo leer las fronteras en el diagrama:</strong></p>
+<ul>
+<li><strong>TB1</strong> es el borde del recuadro “zona no confiable” frente al servidor.</li>
+<li><strong>TB2</strong> es el borde del recuadro “zona de datos” dentro del servidor.</li>
+<li><strong>TB3</strong> es el borde del recuadro “tercero”.</li>
+</ul>
+<section id="paso-6-los-puntos-de-entrada" class="level2">
+<h2 class="anchored" data-anchor-id="paso-6-los-puntos-de-entrada">Paso 6: los puntos de entrada</h2>
+<blockquote class="blockquote">
+<p><strong>Punto de entrada:</strong> un lugar por donde un atacante podría <strong>interactuar con el sistema</strong>.</p>
+</blockquote>
+<p><strong>Cómo encontrarlos:</strong> mirad los flujos que <strong>llegan desde fuera</strong> (los que cruzan TB1 hacia dentro) y preguntaos qué puede enviar el atacante por ahí.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Punto de entrada</th>
+<th>Flujo</th>
+<th>Tipo de vector (sesión 3)</th>
+<th>¿Quién lo usa?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EP1</strong></td>
+<td>Formulario de inicio de sesión</td>
+<td>F1, F6</td>
+<td>Formularios y campos de entrada; credenciales robadas</td>
+<td>Alumnado y bibliotecaria</td>
+</tr>
+<tr class="even">
+<td><strong>EP2</strong></td>
+<td>Buscador y formulario de reserva</td>
+<td>F4</td>
+<td>Formularios y campos de entrada</td>
+<td>Alumnado</td>
+</tr>
+<tr class="odd">
+<td><strong>EP3</strong></td>
+<td>Funciones de préstamo y devolución</td>
+<td>F7</td>
+<td>Abuso de funciones privilegiadas si se roba la cuenta</td>
+<td>Bibliotecaria</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fuera del DFD, pero también superficie de ataque</strong> (recordad que el DFD no lo recoge todo):</p>
+<ul>
+<li>La <strong>cuenta y el correo de la bibliotecaria</strong> (<em>phishing</em>).</li>
+<li>El <strong>acceso al servidor</strong> y al código de la aplicación.</li>
+<li>Las <strong>dependencias</strong> que use la web.</li>
+</ul>
+</section>
+<section id="paso-7-numerar-revisar-y-recorrer-un-caso-de-uso" class="level2">
+<h2 class="anchored" data-anchor-id="paso-7-numerar-revisar-y-recorrer-un-caso-de-uso">Paso 7: numerar, revisar y recorrer un caso de uso</h2>
+<section id="numerar" class="level3">
+<h3 class="anchored" data-anchor-id="numerar">Numerar</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tipo de elemento</th>
+<th>Prefijo</th>
+<th>En ReservaBiblio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entidades externas</td>
+<td><strong>E</strong></td>
+<td>E1, E2, E3</td>
+</tr>
+<tr class="even">
+<td>Procesos</td>
+<td><strong>P</strong></td>
+<td>P1, P2</td>
+</tr>
+<tr class="odd">
+<td>Almacenes</td>
+<td><strong>S</strong></td>
+<td>S1, S2</td>
+</tr>
+<tr class="even">
+<td>Flujos</td>
+<td><strong>F</strong></td>
+<td>F1 a F8</td>
+</tr>
+<tr class="odd">
+<td>Fronteras de confianza</td>
+<td><strong>TB</strong></td>
+<td>TB1 a TB3</td>
+</tr>
+<tr class="even">
+<td>Puntos de entrada</td>
+<td><strong>EP</strong></td>
+<td>EP1 a EP3</td>
+</tr>
+</tbody>
+</table>
+<p>Esta numeración es <strong>imprescindible</strong>.</p>
+</section>
+<section id="recorrer-un-caso-de-uso" class="level3">
+<h3 class="anchored" data-anchor-id="recorrer-un-caso-de-uso">Recorrer un caso de uso</h3>
+<p>La mejor forma de comprobar que el DFD está completo es <strong>recorrer un caso real</strong> y ver si podéis seguirlo con el dedo por el diagrama.</p>
+<p><strong>Caso: “una alumna reserva un libro y recibe un aviso cuando está disponible.”</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Paso</th>
+<th>Qué ocurre</th>
+<th>Flujo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>La alumna envía su usuario y contraseña</td>
+<td><strong>F1</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>La autenticación consulta la cuenta</td>
+<td><strong>F2</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Se pasa la identidad validada a la parte de reservas</td>
+<td><strong>F3</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>La alumna busca un libro y pide reservarlo</td>
+<td><strong>F4</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Se consulta el catálogo y se guarda la reserva</td>
+<td><strong>F5</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Cuando el libro está disponible, se envía el aviso</td>
+<td><strong>F8</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Si en algún paso <strong>no hay flecha</strong> para lo que ocurre, <strong>falta un flujo</strong> (o un elemento).</p>
+</section>
+</section>
+<section id="lista-de-comprobación-final" class="level2">
+<h2 class="anchored" data-anchor-id="lista-de-comprobación-final">Lista de comprobación final</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✔</th>
+<th>Pregunta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>☐</td>
+<td>¿Cada flecha está <strong>etiquetada</strong> con el dato que transporta?</td>
+</tr>
+<tr class="even">
+<td>☐</td>
+<td>¿Cada elemento tiene su <strong>ID</strong> y su tipo de forma correcto?</td>
+</tr>
+<tr class="odd">
+<td>☐</td>
+<td>¿Cada proceso <strong>ejecuta código</strong>, y cada almacén <strong>solo guarda datos</strong>?</td>
+</tr>
+<tr class="even">
+<td>☐</td>
+<td>¿Todos los <strong>terceros</strong> están dibujados como entidades externas?</td>
+</tr>
+<tr class="odd">
+<td>☐</td>
+<td>¿Hay <strong>flujos entre dos almacenes</strong> sin un proceso en medio? (no debería)</td>
+</tr>
+<tr class="even">
+<td>☐</td>
+<td>¿Las <strong>fronteras</strong> separan zonas con distinto nivel de confianza?</td>
+</tr>
+<tr class="odd">
+<td>☐</td>
+<td>¿Están marcados los <strong>puntos de entrada</strong>?</td>
+</tr>
+<tr class="even">
+<td>☐</td>
+<td>¿Podéis recorrer con el dedo <strong>un caso de uso completo</strong>?</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="errores-frecuentes" class="level2">
+<h2 class="anchored" data-anchor-id="errores-frecuentes">Errores frecuentes</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>❌ Error</th>
+<th>✅ Cómo se corrige</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dibujar <strong>servidores, cables o redes</strong></td>
+<td>El DFD cuenta cómo se mueven los <strong>datos</strong>, no dónde está cada máquina</td>
+</tr>
+<tr class="even">
+<td>Flechas <strong>sin etiqueta</strong></td>
+<td>Si no sabéis qué dato viaja, no hay flujo: preguntaos qué se envía</td>
+</tr>
+<tr class="odd">
+<td><strong>Conectar todo con todo</strong></td>
+<td>Solo hay flecha si viaja un dato por ahí</td>
+</tr>
+<tr class="even">
+<td>Dos almacenes unidos directamente</td>
+<td>Falta el <strong>proceso</strong> que mueve los datos de uno a otro</td>
+</tr>
+<tr class="odd">
+<td>Dibujar un proceso por cada función del código</td>
+<td>Agrupad en bloques con sentido (entre 2 y 6 procesos para un sistema pequeño)</td>
+</tr>
+<tr class="even">
+<td>Olvidar al <strong>tercero</strong> (correo, pagos…)</td>
+<td>Si el sistema envía datos fuera, hay una entidad externa</td>
+</tr>
+<tr class="odd">
+<td>Poner la frontera “alrededor de todo”</td>
+<td>Debe separar zonas con <strong>distinto nivel de confianza</strong>, no encerrar el sistema entero</td>
+</tr>
+<tr class="even">
+<td>Poner a una <strong>persona</strong> como proceso</td>
+<td>Las personas son entidades externas</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="threat-modeling-con-sride" class="level1">
+<h1>🈚️ Threat modeling con SRIDE</h1>
+<section id="dónde-estamos" class="level2">
+<h2 class="anchored" data-anchor-id="dónde-estamos">Dónde estamos</h2>
+<p>Ya tenemos todo lo necesario para empezar a modelar amenazas:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sesión</th>
+<th>Qué aportó</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Inventario de activos</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Valoración CIA</strong> de cada activo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Vocabulario</strong> del riesgo (amenaza, vulnerabilidad, vector…)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>DFD numerado</strong> con fronteras de confianza y puntos de entrada</td>
+</tr>
+</tbody>
+</table>
+<p>Hoy cogéis el DFD y os preguntáis, elemento por elemento: <strong>¿qué puede salir mal?</strong> Para no improvisar, usamos un método: <strong>STRIDE</strong>.</p>
+<p>Es la sesión más práctica de la unidad. <strong>El resultado, el registro de amenazas, es el entregable principal de la UD3.</strong></p>
+</section>
+<section id="qué-es-el-modelado-de-amenazas" class="level2">
+<h2 class="anchored" data-anchor-id="qué-es-el-modelado-de-amenazas">Qué es el modelado de amenazas</h2>
+<blockquote class="blockquote">
+<p><strong>Modelado de amenazas (<em>threat modeling</em>):</strong> analizar de forma estructurada un sistema para identificar qué amenazas le afectan y qué hacer al respecto, <strong>antes</strong> de que se materialicen.</p>
+</blockquote>
+<p>Se resume en cuatro preguntas:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Pregunta</th>
+<th>Dónde la trabajamos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>¿En qué estamos trabajando?</strong></td>
+<td>DFD</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>¿Qué puede salir mal?</strong></td>
+<td><strong>STRIDE</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>¿Qué vamos a hacer al respecto?</strong></td>
+<td>Ideas iniciales; decisiones y requisitos</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>¿Lo hemos hecho bien?</strong></td>
+<td>Revisión: ¿faltan amenazas? ¿han cambiado el sistema o el contexto?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cuándo se hace:</strong> cuanto antes, porque corregir un problema en el diseño es mucho más barato que corregirlo cuando ya está en producción. Y <strong>se repite</strong> cada vez que el sistema cambia de forma importante.</p>
+</section>
+<section id="stride" class="level2">
+<h2 class="anchored" data-anchor-id="stride">STRIDE</h2>
+<p>STRIDE es una regla mnemotécnica con seis categorías de amenazas. Se popularizó en Microsoft y hoy es de las más usadas.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Letra</th>
+<th>Categoría</th>
+<th>Propiedad que se vulnera</th>
+<th>Pregunta clave</th>
+<th>Ejemplo en TiendaLocal</th>
+<th>Controles típicos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S</strong></td>
+<td><strong><em>S</em>poofing</strong> (suplantación)</td>
+<td>Autenticidad</td>
+<td>¿Puede alguien hacerse pasar por otro usuario, sistema o componente?</td>
+<td>Entrar en una cuenta de cliente con una contraseña filtrada</td>
+<td>Autenticación fuerte, MFA (Multi-factor authentication), firmas</td>
+</tr>
+<tr class="even">
+<td><strong>T</strong></td>
+<td><strong><em>T</em>ampering</strong> (manipulación)</td>
+<td>Integridad</td>
+<td>¿Puede alguien modificar datos o código sin permiso?</td>
+<td>Cambiar el importe de un pedido en una petición</td>
+<td>Validación en servidor, firmas, TLS (Transport Layer Security), permisos de escritura</td>
+</tr>
+<tr class="odd">
+<td><strong>R</strong></td>
+<td><strong><em>R</em>epudiation</strong> (repudio)</td>
+<td>No repudio / trazabilidad</td>
+<td>¿Podría alguien negar haber hecho algo sin que se pueda demostrar lo contrario?</td>
+<td>Un empleado borra un pedido y no hay registro</td>
+<td>Logs de auditoría, cuentas individuales</td>
+</tr>
+<tr class="even">
+<td><strong>I</strong></td>
+<td><strong><em>I</em>nformation disclosure</strong> (revelación de información)</td>
+<td>Confidencialidad</td>
+<td>¿Puede alguien ver información que no debería?</td>
+<td>Un mensaje de error que muestra datos internos</td>
+<td>Cifrado, control de acceso, minimización</td>
+</tr>
+<tr class="odd">
+<td><strong>D</strong></td>
+<td><strong><em>D</em>enial of service</strong> (denegación de servicio)</td>
+<td>Disponibilidad</td>
+<td>¿Puede alguien impedir que el servicio funcione?</td>
+<td>Saturar la API con peticiones masivas</td>
+<td><em>Rate limiting</em>, redundancia, copias, monitorización</td>
+</tr>
+<tr class="even">
+<td><strong>E</strong></td>
+<td><strong><em>E</em>levation of privilege</strong> (elevación de privilegios)</td>
+<td>Autorización</td>
+<td>¿Puede alguien hacer lo que no le corresponde?</td>
+<td>Un cliente accede a funciones de administración</td>
+<td>Mínimo privilegio, autorización en servidor, separación de roles</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relación con la tríada CIA:</strong> T → integridad; I → confidencialidad; D → disponibilidad. Las otras tres (S, R, E) añaden <strong>autenticidad</strong>, <strong>trazabilidad</strong> y <strong>autorización</strong>, que CIA no recoge de forma explícita.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>No existe una única clasificación correcta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una misma amenaza puede encajar en más de una letra. Por ejemplo, una inyección SQL puede ser <strong>T</strong> (modifica datos) o <strong>I</strong> (extrae datos). Si dudáis, <strong>anotad la más relevante</strong>. Lo importante es <strong>no dejar amenazas sin identificar</strong>, no acertar la etiqueta.</p>
+</div>
+</div>
+</section>
+<section id="stride-por-elemento" class="level2">
+<h2 class="anchored" data-anchor-id="stride-por-elemento">STRIDE por elemento</h2>
+<p>No todas las categorías tienen sentido para todos los elementos del DFD:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Elemento del DFD</th>
+<th style="text-align: center;">S</th>
+<th style="text-align: center;">T</th>
+<th style="text-align: center;">R</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Entidad externa</strong></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td><strong>Proceso</strong></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+</tr>
+<tr class="odd">
+<td><strong>Almacén de datos</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">(✔)*</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td><strong>Flujo de datos</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>* En un almacén, la repudiación es relevante cuando guarda <strong>registros</strong> (logs, auditoría).</p>
+<p>Esta tabla es una <strong>guía para no perder tiempo</strong>, no una limitación. Si se os ocurre una amenaza fuera de ella, anotadla.</p>
+<p><strong>Consejo:</strong> empezad por lo que <strong>cruza una frontera de confianza</strong>. Es donde suele haber más amenazas.</p>
+</section>
+<section id="cómo-redactar-una-buena-amenaza" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-redactar-una-buena-amenaza">Cómo redactar una buena amenaza</h2>
+<p>Una amenaza útil es <strong>concreta</strong>: dice quién, qué hace, dónde y con qué consecuencia. Usad este formato:</p>
+<blockquote class="blockquote">
+<p><strong>Un/a [actor] puede [acción] en [elemento del DFD], aprovechando [debilidad], lo que provoca [consecuencia sobre el activo y la propiedad].</strong></p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>❌ Mal</th>
+<th>✅ Bien</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Pueden hackear la web”</td>
+<td>“Un atacante externo puede inyectar código SQL en el campo de búsqueda de <strong>P1</strong>, aprovechando que la consulta se construye concatenando texto, lo que expone los datos de clientes (<strong>A01</strong>, confidencialidad)”</td>
+</tr>
+<tr class="even">
+<td>“Robo de datos”</td>
+<td>“Un empleado con acceso al panel <strong>P3</strong> puede descargar el listado completo de clientes, porque todos los empleados tienen el mismo rol, lo que filtra <strong>A01</strong> (C)”</td>
+</tr>
+<tr class="odd">
+<td>“El servidor se cae”</td>
+<td>“Un atacante puede enviar miles de peticiones por segundo a <strong>P2</strong>, porque no hay límite de uso, lo que deja sin servicio la web y la app (<strong>A10</strong>, disponibilidad)”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cada amenaza debe poder enlazarse con:</strong></p>
+<ul>
+<li>Un <strong>elemento del DFD</strong> (E1, P2, F6…)</li>
+<li>Un <strong>activo</strong> del inventario (A01, A15…) y su <strong>propiedad</strong> (C, I, D)</li>
+</ul>
+</section>
+<section id="cómo-se-encuentran-las-amenazas" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-se-encuentran-las-amenazas">Cómo se encuentran las amenazas</h2>
+<ol type="1">
+<li><strong>Elemento a elemento.</strong> Recorred el DFD y, para cada uno, repasad las categorías que aplican con su pregunta clave.</li>
+<li><strong>Pensad como atacante.</strong> <em>“Si yo quisiera abusar de esto, ¿cómo lo haría?”</em></li>
+<li><strong>Usad lo que ya sabéis.</strong> Vuestros puntos de entrada y vuestros escenarios.</li>
+<li><strong>Preguntad por las fronteras.</strong> Cada vez que algo las cruza: <em>¿se verifica?</em></li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Para gamificar
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Existen juegos de cartas para hacer modelado de amenazas en grupo, como <em>Elevation of Privilege</em> (basado en STRIDE) y <em>OWASP Cornucopia</em>. Pueden ser una buena opción para repetir esta actividad con otras aplicaciones.</p>
+</div>
+</div>
+</section>
+<section id="primeras-ideas-de-mitigación" class="level2">
+<h2 class="anchored" data-anchor-id="primeras-ideas-de-mitigación">Primeras ideas de mitigación</h2>
+<p>Para cada amenaza, anotad <strong>una idea inicial de control</strong>. No hace falta que sea detallada: la decisión sobre qué hacer con cada riesgo se tomará en la siguiente unidad.</p>
+<p>Podéis apoyaros en la columna “Controles típicos” de la tabla definición de STRIDE.</p>
+<hr>
 
 
 </section>

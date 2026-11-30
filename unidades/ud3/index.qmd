@@ -380,3 +380,460 @@ Una vez valorado, un riesgo puede **mitigarse** (reducirlo con controles), **ace
 :::{.callout-tip}
 Preparados para el [Laboratorio 2](https://igijon.github.io/pps-web/laboratorios/ud3/lab2.html)
 :::
+
+# 🐳 Características de la aplicación y superficie de ataque
+
+## Características que condicionan el riesgo
+ 
+Dos aplicaciones con la misma tecnología pueden tener riesgos muy distintos. Lo que cambia es su **contexto**:
+ 
+| Característica | Qué preguntarse | Por qué importa |
+|---|---|---|
+| **Tipo de aplicación** | ¿Web, móvil, API, escritorio, con IA? | Cada tipo tiene sus propios vectores (por ejemplo, una app móvil puede analizarse en el dispositivo del atacante) |
+| **Exposición** | ¿Accesible desde internet o solo desde la red interna? | Internet significa 24/7 y atacantes de cualquier lugar |
+| **Datos que trata** | ¿Personales, financieros, de salud, públicos? | Determina el impacto y las obligaciones legales |
+| **Usuarios y roles** | ¿Anónimos, registrados, administradores, otras máquinas? | Cada rol es una posible vía de abuso o escalada de privilegios |
+| **Tecnología y dependencias** | ¿Qué lenguajes, frameworks y librerías de terceros usa? | Cada dependencia hereda sus vulnerabilidades |
+| **Terceros e integraciones** | ¿Qué servicios externos usa? | Se confía en sistemas que no controlamos |
+| **Entorno de despliegue** | ¿Nube, servidor propio, contenedores? | Define quién protege qué y cuántos puntos únicos de fallo hay |
+| **Equipo y ciclo de vida** | ¿Quién la mantiene? ¿Con qué frecuencia se despliega? | Un equipo pequeño y sin proceso suele tardar más en detectar y corregir |
+ 
+## Superficie de ataque
+ 
+> **Superficie de ataque:** el conjunto de todos los puntos por los que un atacante podría **intentar entrar, extraer datos o interactuar** con el sistema.
+ 
+Es el "mapa de todas las puertas y ventanas". Cada punto concreto se llama **punto de entrada**.
+ 
+**Relación con lo anterior:**
+ 
+- Un **vector** es **un camino** concreto.
+- La **superficie** es **el conjunto de todos los vectores posibles**.
+  
+### Tipos de superficie
+ 
+| Tipo | Qué incluye | Ejemplos |
+|---|---|---|
+| **De red y aplicación** | Lo accesible por red | Formularios, endpoints de la API, puertos abiertos, webhooks |
+| **De software** | Código y componentes | Dependencias, librerías, contenedores, imágenes base |
+| **Humana** | Las personas | *Phishing*, ingeniería social, empleados con acceso excesivo |
+| **Física** | Acceso material | Equipos, servidores, dispositivos robados |
+| **De cadena de suministro** | Lo que usamos para construir y desplegar | Repositorios, pipelines, proveedores |
+ 
+### Reducir la superficie
+ 
+El mejor control es **no tener la puerta**. Algunos principios:
+ 
+- **Desactivar** lo que no se usa (endpoints, puertos, funciones, cuentas).
+- **Minimizar** privilegios y datos expuestos.
+- **Restringir** el acceso a lo sensible (por ejemplo, no exponer a internet un panel que solo usa el personal).
+- **Reducir** dependencias y terceros innecesarios.
+
+## Fronteras de confianza
+ 
+> **Frontera de confianza:** el límite donde los datos o el control pasan de una zona con un **nivel de confianza** a otra con un nivel distinto.
+ 
+Ejemplos: de internet al servidor; de la aplicación a la base de datos; de nuestro sistema a un servicio de terceros.
+ 
+**Regla práctica:** cada vez que algo **cruza una frontera de confianza**, hay que **verificarlo** (¿quién eres? ¿tienes permiso? ¿esto es válido?). Nunca debemos confiar en lo que llega del lado menos confiable, incluido lo que envía nuestra propia aplicación móvil o nuestro propio navegador.
+ 
+## El diagrama de flujo de datos (DFD)
+ 
+Un DFD muestra **cómo se mueven los datos** por el sistema. Usa cinco elementos:
+ 
+| Elemento | Símbolo habitual | Qué representa | Ejemplo |
+|---|---|---|---|
+| **Entidad externa** | Rectángulo | Alguien o algo **fuera de nuestro control** que interactúa con el sistema | Cliente, pasarela de pago |
+| **Proceso** | Círculo | Algo que **ejecuta código** y transforma o mueve datos | API REST, web, chatbot |
+| **Almacén de datos** | Dos líneas paralelas (o cilindro) | Donde **se guardan** datos | Base de datos, copias |
+| **Flujo de datos** | Flecha | Datos que se mueven de un elemento a otro | Petición de login |
+| **Frontera de confianza** | Línea discontinua | Límite entre zonas de distinta confianza | Internet ↔ servidor |
+ 
+### Reglas básicas
+ 
+1. Los datos **solo se mueven entre elementos conectados por un flujo**. Dos almacenes no se hablan directamente: hace falta un proceso entre ambos.
+2. **Etiquetad cada flujo** con el dato que transporta ("credenciales", "pedido", "importe").
+3. Dibujad la flecha en la dirección en que **se envía el dato**. Si la respuesta también transporta datos sensibles, usad una flecha doble.
+4. **Nivel de detalle:** ni tres cajas ni cada clase del código. Un buen DFD tiene **entre 8 y 15 elementos**.
+5. **Numerad todo** (E1, E2…; P1, P2…; S1…; F1, F2…; TB1…).
+   
+### Cómo dibujarlo, paso a paso
+ 
+1. Listad las **entidades externas** (quién usa o conecta con el sistema).
+2. Listad los **procesos** (los componentes que ejecutan lógica).
+3. Listad los **almacenes** (dónde se guardan los datos).
+4. Dibujad los **flujos** y etiquetadlos.
+5. Trazad las **fronteras de confianza**.
+6. Marcad los **puntos de entrada** (por ejemplo, con una estrella).
+::: {.callout-tip}
+## Herramientas
+Valen papel y pizarra. Si queréis una herramienta, **diagrams.net** (antes draw.io) es gratuita. Si en la sesión 5 vais a usar **OWASP Threat Dragon**, podéis dibujar el DFD directamente en ella.
+:::
+ 
+---
+
+
+## La aplicación: ReservaBiblio
+ 
+La biblioteca de un instituto quiere que el alumnado pueda reservar libros por internet. Funciona así:
+ 
+1. El **alumnado** entra en la web de la biblioteca desde su navegador e **inicia sesión** con su usuario y contraseña.
+2. Desde la web **busca libros** en el catálogo y **solicita una reserva**.
+3. El catálogo y las reservas se guardan en una **base de datos**. Las cuentas de usuario (con la contraseña cifrada) se guardan en **otra**.
+4. La **bibliotecaria** también inicia sesión en la misma web. Con su cuenta puede **marcar préstamos y devoluciones**.
+5. Cuando un libro reservado está disponible, la aplicación envía un **correo de aviso** al alumno a través de un **servicio de correo externo** (un tercero).
+   
+
+### Paso 0: leer la descripción y subrayar
+ 
+
+Antes de dibujar nada, leed la descripción y **subrayad con tres colores**:
+ 
+| Color | Qué buscar | En ReservaBiblio |
+|---|---|---|
+| 🟦 **Personas y sistemas externos** | Quién usa o se conecta con el sistema | alumnado, bibliotecaria, servicio de correo |
+| 🟩 **Cosas que "hacen algo"** | Lógica que se ejecuta | iniciar sesión, buscar y reservar, marcar préstamos, enviar avisos |
+| 🟨 **Cosas donde "se guarda algo"** | Datos que persisten | cuentas de usuario, catálogo y reservas |
+ 
+Los **verbos** de la descripción os darán los **flujos** (iniciar sesión, buscar, reservar, marcar, enviar).
+ 
+# Paso 1: las entidades externas
+ 
+> **Entidad externa:** alguien o algo **fuera de nuestro control** que interactúa con el sistema.
+ 
+**Cómo decidirlo:** ¿lo controlamos nosotros? Si no, es una entidad externa. Aunque sea de confianza o sea un compañero.
+ 
+| ID | Entidad | ¿Por qué es externa? |
+|---|---|---|
+| **E1** | Alumno/a | Usa el sistema desde su propio dispositivo |
+| **E2** | Bibliotecaria | Usa el sistema desde su equipo; es una persona, no código nuestro |
+| **E3** | Servicio de correo | Servicio de un tercero; no controlamos cómo funciona |
+ 
+**Diagrama tras el paso 1** (solo entidades, rectángulos):
+ 
+```{mermaid}
+flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+```
+ 
+# Paso 2: los procesos
+ 
+> **Proceso:** algo que **ejecuta código** y transforma, comprueba o mueve datos.
+ 
+**Cómo decidirlo:** ¿hay lógica que se ejecuta? Entonces es un proceso. No dibujéis un proceso por cada función del código: agrupad en **bloques con sentido**.
+ 
+| ID | Proceso | Qué hace |
+|---|---|---|
+| **P1** | Autenticación | Comprueba usuario y contraseña, y decide qué rol tiene la persona |
+| **P2** | Catálogo y reservas | Busca libros, gestiona reservas y préstamos, y avisa por correo |
+ 
+**Diagrama tras el paso 2** (se añaden los procesos, con forma redondeada):
+ 
+```{mermaid}
+flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+  P1(["P1 Autenticación"])
+  P2(["P2 Catálogo y reservas"])
+```
+ 
+##  Paso 3: los almacenes de datos
+ 
+> **Almacén de datos:** el lugar donde **se guardan** datos de forma persistente.
+ 
+**Cómo decidirlo:** ¿solo guarda datos y no ejecuta lógica? Entonces es un almacén.
+ 
+| ID | Almacén | Qué guarda |
+|---|---|---|
+| **S1** | Base de datos de usuarios | Cuentas, roles y contraseñas (cifradas) |
+| **S2** | Base de datos de catálogo y reservas | Libros, reservas, préstamos |
+ 
+**Diagrama tras el paso 3** (se añaden los almacenes, con forma de cilindro):
+ 
+```{mermaid}
+flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+  P1(["P1 Autenticación"])
+  P2(["P2 Catálogo y reservas"])
+  S1[("S1 Usuarios")]
+  S2[("S2 Catálogo y reservas")]
+```
+ 
+##  Paso 4: los flujos de datos
+ 
+> **Flujo de datos:** datos que **se mueven** de un elemento a otro. **Se etiqueta siempre** con el dato que transporta.
+ 
+**Cómo encontrarlos:** seguid la descripción **frase a frase**. Casi cada verbo es un flujo.
+ 
+| ID | Origen → Destino | Dato que transporta | De la descripción |
+|---|---|---|---|
+| **F1** | E1 → P1 | Credenciales (usuario y contraseña) | "inicia sesión" |
+| **F2** | P1 ↔ S1 | Consulta de usuario y contraseña cifrada | comprueba la cuenta |
+| **F3** | P1 → P2 | Identidad y rol del usuario ya validado | pasa a usar la aplicación |
+| **F4** | E1 → P2 | Búsquedas y solicitudes de reserva | "busca libros y solicita una reserva" |
+| **F5** | P2 ↔ S2 | Consulta y escritura de libros y reservas | "se guardan en una base de datos" |
+| **F6** | E2 → P1 | Credenciales de la bibliotecaria | "también inicia sesión" |
+| **F7** | E2 → P2 | Órdenes de préstamo y devolución | "marcar préstamos y devoluciones" |
+| **F8** | P2 → E3 | Dirección de correo y texto del aviso | "envía un correo de aviso" |
+ 
+**Diagrama tras el paso 4** (se añaden las flechas, **todas etiquetadas**):
+ 
+```{mermaid}
+flowchart LR
+  E1["E1 Alumno/a"]
+  E2["E2 Bibliotecaria"]
+  E3["E3 Servicio de correo"]
+  P1(["P1 Autenticación"])
+  P2(["P2 Catálogo y reservas"])
+  S1[("S1 Usuarios")]
+  S2[("S2 Catálogo y reservas")]
+  E1 -->|"F1 credenciales"| P1
+  P1 <-->|"F2 consulta de usuario"| S1
+  P1 -->|"F3 identidad y rol"| P2
+  E1 -->|"F4 búsquedas y reservas"| P2
+  P2 <-->|"F5 libros y reservas"| S2
+  E2 -->|"F6 credenciales"| P1
+  E2 -->|"F7 préstamos y devoluciones"| P2
+  P2 -->|"F8 aviso por correo"| E3
+```
+ 
+::: {.callout-note}
+## Por qué hay flechas dobles
+En F2 y F5, los datos viajan **en los dos sentidos** de forma relevante: se pide algo y se devuelve algo sensible (el hash de la contraseña, los datos de las reservas). Por eso se dibujan con flecha doble. En los demás flujos, el dato importante va en un solo sentido.
+:::
+ 
+# Paso 5: las fronteras de confianza
+ 
+> **Frontera de confianza:** el límite donde los datos pasan de una zona a otra con **distinto nivel de confianza**.
+ 
+**Cómo encontrarlas:** preguntad *"¿dónde cambia quién controla las cosas o cuánto nos fiamos?"* En un DFD sencillo suelen aparecer tres:
+ 
+| ID | Separa… | Flujos que la cruzan | ¿Qué habría que verificar al cruzarla? |
+|---|---|---|---|
+| **TB1** | Internet y dispositivos de usuarios ↔ servidor de la biblioteca | F1, F4, F6, F7 | Quién es la persona, si tiene permiso, si lo que envía es válido |
+| **TB2** | Aplicación ↔ zona de datos | F2, F5 | Que solo la aplicación accede, con los permisos mínimos |
+| **TB3** | Nuestro sistema ↔ servicio de terceros | F8 | Qué datos enviamos (solo los necesarios) y que el envío sea seguro |
+ 
+**Diagrama tras el paso 5** (las zonas se dibujan como recuadros; cada flecha que sale de un recuadro cruza una frontera):
+ 
+```{mermaid}
+flowchart LR
+  subgraph ZNC["Zona no confiable: internet y dispositivos de usuarios"]
+    E1["E1 Alumno/a"]
+    E2["E2 Bibliotecaria"]
+  end
+  subgraph ZSRV["Servidor de la biblioteca"]
+    P1(["P1 Autenticación"])
+    P2(["P2 Catálogo y reservas"])
+    subgraph ZDAT["Zona de datos"]
+      S1[("S1 Usuarios")]
+      S2[("S2 Catálogo y reservas")]
+    end
+  end
+  subgraph ZTER["Tercero"]
+    E3["E3 Servicio de correo"]
+  end
+  E1 -->|"F1 credenciales"| P1
+  P1 <-->|"F2 consulta de usuario"| S1
+  P1 -->|"F3 identidad y rol"| P2
+  E1 -->|"F4 búsquedas y reservas"| P2
+  P2 <-->|"F5 libros y reservas"| S2
+  E2 -->|"F6 credenciales"| P1
+  E2 -->|"F7 préstamos y devoluciones"| P2
+  P2 -->|"F8 aviso por correo"| E3
+```
+ 
+**Cómo leer las fronteras en el diagrama:**
+ 
+- **TB1** es el borde del recuadro "zona no confiable" frente al servidor.
+- **TB2** es el borde del recuadro "zona de datos" dentro del servidor.
+- **TB3** es el borde del recuadro "tercero".
+  
+## Paso 6: los puntos de entrada
+ 
+> **Punto de entrada:** un lugar por donde un atacante podría **interactuar con el sistema**.
+ 
+**Cómo encontrarlos:** mirad los flujos que **llegan desde fuera** (los que cruzan TB1 hacia dentro) y preguntaos qué puede enviar el atacante por ahí.
+ 
+| ID | Punto de entrada | Flujo | Tipo de vector (sesión 3) | ¿Quién lo usa? |
+|---|---|---|---|---|
+| **EP1** | Formulario de inicio de sesión | F1, F6 | Formularios y campos de entrada; credenciales robadas | Alumnado y bibliotecaria |
+| **EP2** | Buscador y formulario de reserva | F4 | Formularios y campos de entrada | Alumnado |
+| **EP3** | Funciones de préstamo y devolución | F7 | Abuso de funciones privilegiadas si se roba la cuenta | Bibliotecaria |
+ 
+**Fuera del DFD, pero también superficie de ataque** (recordad que el DFD no lo recoge todo):
+ 
+- La **cuenta y el correo de la bibliotecaria** (*phishing*).
+- El **acceso al servidor** y al código de la aplicación.
+- Las **dependencias** que use la web.
+  
+## Paso 7: numerar, revisar y recorrer un caso de uso
+ 
+### Numerar
+ 
+| Tipo de elemento | Prefijo | En ReservaBiblio |
+|---|---|---|
+| Entidades externas | **E** | E1, E2, E3 |
+| Procesos | **P** | P1, P2 |
+| Almacenes | **S** | S1, S2 |
+| Flujos | **F** | F1 a F8 |
+| Fronteras de confianza | **TB** | TB1 a TB3 |
+| Puntos de entrada | **EP** | EP1 a EP3 |
+ 
+Esta numeración es **imprescindible**.
+
+### Recorrer un caso de uso
+ 
+La mejor forma de comprobar que el DFD está completo es **recorrer un caso real** y ver si podéis seguirlo con el dedo por el diagrama.
+ 
+**Caso: "una alumna reserva un libro y recibe un aviso cuando está disponible."**
+ 
+| Paso | Qué ocurre | Flujo |
+|---|---|---|
+| 1 | La alumna envía su usuario y contraseña | **F1** |
+| 2 | La autenticación consulta la cuenta | **F2** |
+| 3 | Se pasa la identidad validada a la parte de reservas | **F3** |
+| 4 | La alumna busca un libro y pide reservarlo | **F4** |
+| 5 | Se consulta el catálogo y se guarda la reserva | **F5** |
+| 6 | Cuando el libro está disponible, se envía el aviso | **F8** |
+ 
+Si en algún paso **no hay flecha** para lo que ocurre, **falta un flujo** (o un elemento).
+ 
+## Lista de comprobación final
+ 
+| ✔ | Pregunta |
+|---|---|
+| ☐ | ¿Cada flecha está **etiquetada** con el dato que transporta? |
+| ☐ | ¿Cada elemento tiene su **ID** y su tipo de forma correcto? |
+| ☐ | ¿Cada proceso **ejecuta código**, y cada almacén **solo guarda datos**? |
+| ☐ | ¿Todos los **terceros** están dibujados como entidades externas? |
+| ☐ | ¿Hay **flujos entre dos almacenes** sin un proceso en medio? (no debería) |
+| ☐ | ¿Las **fronteras** separan zonas con distinto nivel de confianza? |
+| ☐ | ¿Están marcados los **puntos de entrada**? |
+| ☐ | ¿Podéis recorrer con el dedo **un caso de uso completo**? |
+ 
+## Errores frecuentes
+ 
+| ❌ Error | ✅ Cómo se corrige |
+|---|---|
+| Dibujar **servidores, cables o redes** | El DFD cuenta cómo se mueven los **datos**, no dónde está cada máquina |
+| Flechas **sin etiqueta** | Si no sabéis qué dato viaja, no hay flujo: preguntaos qué se envía |
+| **Conectar todo con todo** | Solo hay flecha si viaja un dato por ahí |
+| Dos almacenes unidos directamente | Falta el **proceso** que mueve los datos de uno a otro |
+| Dibujar un proceso por cada función del código | Agrupad en bloques con sentido (entre 2 y 6 procesos para un sistema pequeño) |
+| Olvidar al **tercero** (correo, pagos…) | Si el sistema envía datos fuera, hay una entidad externa |
+| Poner la frontera "alrededor de todo" | Debe separar zonas con **distinto nivel de confianza**, no encerrar el sistema entero |
+| Poner a una **persona** como proceso | Las personas son entidades externas |
+ 
+---
+
+# 🈚️ Threat modeling con SRIDE
+
+
+## Dónde estamos
+
+Ya tenemos todo lo necesario para empezar a modelar amenazas:
+
+| Sesión | Qué aportó |
+|---|---|
+| 1 | **Inventario de activos** |
+| 2 | **Valoración CIA** de cada activo |
+| 3 | **Vocabulario** del riesgo (amenaza, vulnerabilidad, vector…) |
+| 4 | **DFD numerado** con fronteras de confianza y puntos de entrada |
+
+Hoy cogéis el DFD y os preguntáis, elemento por elemento: **¿qué puede salir mal?** Para no improvisar, usamos un método: **STRIDE**.
+
+Es la sesión más práctica de la unidad. **El resultado, el registro de amenazas, es el entregable principal de la UD3.**
+
+## Qué es el modelado de amenazas
+
+> **Modelado de amenazas (*threat modeling*):** analizar de forma estructurada un sistema para identificar qué amenazas le afectan y qué hacer al respecto, **antes** de que se materialicen.
+
+Se resume en cuatro preguntas:
+
+| # | Pregunta | Dónde la trabajamos |
+|---|---|---|
+| 1 | **¿En qué estamos trabajando?** | DFD |
+| 2 | **¿Qué puede salir mal?** | **STRIDE** |
+| 3 | **¿Qué vamos a hacer al respecto?** | Ideas iniciales; decisiones y requisitos |
+| 4 | **¿Lo hemos hecho bien?** | Revisión: ¿faltan amenazas? ¿han cambiado el sistema o el contexto? |
+
+**Cuándo se hace:** cuanto antes, porque corregir un problema en el diseño es mucho más barato que corregirlo cuando ya está en producción. Y **se repite** cada vez que el sistema cambia de forma importante.
+
+## STRIDE
+
+STRIDE es una regla mnemotécnica con seis categorías de amenazas. Se popularizó en Microsoft y hoy es de las más usadas.
+
+| Letra | Categoría | Propiedad que se vulnera | Pregunta clave | Ejemplo en TiendaLocal | Controles típicos |
+|---|---|---|---|---|---|
+| **S** | ***S*poofing** (suplantación) | Autenticidad | ¿Puede alguien hacerse pasar por otro usuario, sistema o componente? | Entrar en una cuenta de cliente con una contraseña filtrada | Autenticación fuerte, MFA (Multi-factor authentication), firmas |
+| **T** | ***T*ampering** (manipulación) | Integridad | ¿Puede alguien modificar datos o código sin permiso? | Cambiar el importe de un pedido en una petición | Validación en servidor, firmas, TLS (Transport Layer Security), permisos de escritura |
+| **R** | ***R*epudiation** (repudio) | No repudio / trazabilidad | ¿Podría alguien negar haber hecho algo sin que se pueda demostrar lo contrario? | Un empleado borra un pedido y no hay registro | Logs de auditoría, cuentas individuales |
+| **I** | ***I*nformation disclosure** (revelación de información) | Confidencialidad | ¿Puede alguien ver información que no debería? | Un mensaje de error que muestra datos internos | Cifrado, control de acceso, minimización |
+| **D** | ***D*enial of service** (denegación de servicio) | Disponibilidad | ¿Puede alguien impedir que el servicio funcione? | Saturar la API con peticiones masivas | *Rate limiting*, redundancia, copias, monitorización |
+| **E** | ***E*levation of privilege** (elevación de privilegios) | Autorización | ¿Puede alguien hacer lo que no le corresponde? | Un cliente accede a funciones de administración | Mínimo privilegio, autorización en servidor, separación de roles |
+
+**Relación con la tríada CIA:** T → integridad; I → confidencialidad; D → disponibilidad. Las otras tres (S, R, E) añaden **autenticidad**, **trazabilidad** y **autorización**, que CIA no recoge de forma explícita.
+
+::: {.callout-note}
+## No existe una única clasificación correcta
+Una misma amenaza puede encajar en más de una letra. Por ejemplo, una inyección SQL puede ser **T** (modifica datos) o **I** (extrae datos). Si dudáis, **anotad la más relevante**. Lo importante es **no dejar amenazas sin identificar**, no acertar la etiqueta.
+:::
+
+## STRIDE por elemento
+
+No todas las categorías tienen sentido para todos los elementos del DFD:
+
+| Elemento del DFD | S | T | R | I | D | E |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Entidad externa** | ✔ | | ✔ | | | |
+| **Proceso** | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| **Almacén de datos** | | ✔ | (✔)* | ✔ | ✔ | |
+| **Flujo de datos** | | ✔ | | ✔ | ✔ | |
+
+\* En un almacén, la repudiación es relevante cuando guarda **registros** (logs, auditoría).
+
+Esta tabla es una **guía para no perder tiempo**, no una limitación. Si se os ocurre una amenaza fuera de ella, anotadla.
+
+**Consejo:** empezad por lo que **cruza una frontera de confianza**. Es donde suele haber más amenazas.
+
+## Cómo redactar una buena amenaza
+
+Una amenaza útil es **concreta**: dice quién, qué hace, dónde y con qué consecuencia. Usad este formato:
+
+> **Un/a [actor] puede [acción] en [elemento del DFD], aprovechando [debilidad], lo que provoca [consecuencia sobre el activo y la propiedad].**
+
+| ❌ Mal | ✅ Bien |
+|---|---|
+| "Pueden hackear la web" | "Un atacante externo puede inyectar código SQL en el campo de búsqueda de **P1**, aprovechando que la consulta se construye concatenando texto, lo que expone los datos de clientes (**A01**, confidencialidad)" |
+| "Robo de datos" | "Un empleado con acceso al panel **P3** puede descargar el listado completo de clientes, porque todos los empleados tienen el mismo rol, lo que filtra **A01** (C)" |
+| "El servidor se cae" | "Un atacante puede enviar miles de peticiones por segundo a **P2**, porque no hay límite de uso, lo que deja sin servicio la web y la app (**A10**, disponibilidad)" |
+
+**Cada amenaza debe poder enlazarse con:**
+
+- Un **elemento del DFD** (E1, P2, F6…)
+- Un **activo** del inventario (A01, A15…) y su **propiedad** (C, I, D)
+
+## Cómo se encuentran las amenazas
+
+1. **Elemento a elemento.** Recorred el DFD y, para cada uno, repasad las categorías que aplican con su pregunta clave.
+2. **Pensad como atacante.** *"Si yo quisiera abusar de esto, ¿cómo lo haría?"*
+3. **Usad lo que ya sabéis.** Vuestros puntos de entrada y vuestros escenarios.
+4. **Preguntad por las fronteras.** Cada vez que algo las cruza: *¿se verifica?*
+
+::: {.callout-tip}
+## Para gamificar
+Existen juegos de cartas para hacer modelado de amenazas en grupo, como *Elevation of Privilege* (basado en STRIDE) y *OWASP Cornucopia*. Pueden ser una buena opción para repetir esta actividad con otras aplicaciones.
+:::
+
+## Primeras ideas de mitigación
+
+Para cada amenaza, anotad **una idea inicial de control**. No hace falta que sea detallada: la decisión sobre qué hacer con cada riesgo se tomará en la siguiente unidad.
+
+Podéis apoyaros en la columna "Controles típicos" de la tabla definición de STRIDE.
+
+---

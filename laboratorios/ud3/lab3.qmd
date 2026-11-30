@@ -1,0 +1,587 @@
+---
+title: "UD3 · Lab 3 · DFD y STRIDE"
+---
+**
+(Trabajo por parejas)**
+
+# 🔬 Laboratorio: DFD y STRIDE
+ 
+## El DFD de TiendaLocal
+ 
+Debemos dibujar el DFD de TiendaLocal, marcáis las fronteras de confianza y localizáis todos los puntos de entrada.
+ 
+### Cómo funciona TiendaLocal (descripción para dibujar)
+ 
+1. Los **clientes** acceden a la **web pública** desde su navegador para ver el catálogo, registrarse, iniciar sesión y comprar.
+2. La web no guarda datos: pide todo a la **API REST**, que está en el mismo servidor.
+3. La **app móvil** de los clientes habla **directamente con la API REST**, enviando un token de sesión.
+4. La API lee y escribe en la **base de datos** (clientes, pedidos, productos).
+5. Para cobrar, la API envía una solicitud de pago a la **pasarela de pago**. Cuando el pago se completa, la pasarela **avisa a la API** mediante una llamada automática (*webhook*).
+6. Tras cada pedido, la API envía un correo de confirmación a través del **servicio de correo** externo.
+7. El **personal** de TiendaLocal gestiona pedidos y productos desde un **panel de administración** accesible desde internet en una ruta de la misma web. El panel usa la API con operaciones privilegiadas.
+8. El **chatbot** está integrado en la web. Recibe los mensajes del cliente, los envía junto con contexto al **proveedor del LLM** y, cuando hace falta, consulta el estado de un pedido a través de la API.
+9. Cada noche, la base de datos se copia a un **almacenamiento externo** de copias de seguridad.
+
+
+### Entregables
+
+1. **DFD** con al menos: 4 entidades externas, 4 procesos, 2 almacenes y 10 flujos, todos **numerados y etiquetados**.
+2. **Fronteras de confianza** dibujadas y numeradas (TB1, TB2…), con una frase que explique qué separa cada una.
+3. **Puntos de entrada** marcados y listados (EP1, EP2…), indicando el flujo y el tipo de vector de la sesión 3.
+4. **Una pregunta**: *"¿Podríamos reducir la superficie de ataque quitando o restringiendo algún punto de entrada? ¿Cuál?"*
+
+
+### Plantillas
+ 
+**Frontera de confianza**
+ 
+| ID | Separa… | Flujos que la cruzan | ¿Qué habría que verificar al cruzarla? |
+|---|---|---|---|
+| TB1 | | | |
+| TB2 | | | |
+| TB3 | | | |
+ 
+**Puntos de entrada**
+ 
+| ID | Punto de entrada | Flujo | Tipo de vector | ¿Quién lo usa? |
+|---|---|---|---|---|
+| EP1 | | | | |
+| EP2 | | | | |
+| … | | | | |
+ 
+**Reglas de oro:**
+ 
+- El DFD representa **datos en movimiento**, no la estructura del servidor. No dibujéis cables ni máquinas.
+- **Incluid a los terceros**: forman parte del sistema aunque no los controlemos.
+- No olvidéis lo que **no sale en el diagrama pero sí es una puerta**: las personas, el repositorio, el acceso al servidor.
+
+---
+ 
+
+## Taller: registro de amenazas de TiendaLocal
+
+Cada grupo debe analizar **una zona del DFD** con STRIDE y elabora su parte del **registro de amenazas**. Después, se junta el trabajo de todos.
+
+### Zonas
+
+(Esto es un ejemplo, tendréis que establecer vuestros elementos del DFD)
+
+| Zona | Tema | Elementos del DFD |
+|---|---|---|
+| **Z1** | Web y login | E1, P1, F1, F2 |
+| **Z2** | API y base de datos | P2, S1, F2, F4 |
+| **Z3** | Pagos y terceros | E4, E5, F5, F6, F7, y la frontera TB3 |
+| **Z4** | Panel de administración | E3, P3, F8, F9 |
+| **Z5** | Chatbot | P4, E6, F10, F11, F12 |
+| **Z6** | App móvil y copias de seguridad | E2, F3, S2, F13 |
+
+### Qué hay que hacer
+
+1. Recorred **todos los elementos de vuestra zona** aplicando STRIDE según la tabla.
+2. Redactad **al menos 10 amenazas**, con **al menos 4 categorías STRIDE distintas**.
+3. Cada amenaza se escribe con el **formato visto en clase**, enlazada con un **elemento del DFD**, un **activo** y una **propiedad**.
+4. Añadid una **idea inicial de mitigación** a cada una.
+5. Marcad las **3 amenazas que consideréis más graves**.
+6. Pasad vuestras filas al **registro compartido** de la clase.
+
+### Plantilla
+
+| ID | Elemento del DFD | STRIDE | Amenaza | Activo y propiedad | Idea de mitigación |
+|---|---|---|---|---|---|
+| T01 | | | | | |
+| T02 | | | | | |
+| … | | | | | |
+
+**Reglas de oro:**
+
+- **Calidad antes que cantidad.** Diez amenazas concretas valen más que treinta vagas.
+- **No todo es un ataque externo.** Incluid errores, abusos de personas con acceso y fallos de terceros.
+- **No os quedéis en lo evidente.** Preguntaos qué categorías habéis usado menos (¿repudio?, ¿elevación de privilegios?).
+- **Cada amenaza debe poder explicarse en una frase** a alguien que no conozca el sistema.
+
+---
+
+
+ 
+:::: {.content-visible when-profile="docente"}
+ 
+# PARTE B · Guía docente DFD (solo perfil `docente`)
+
+ 
+## B.3 Dificultades previsibles
+ 
+| Situación | Qué hacer |
+|---|---|
+| Dibujan la infraestructura, no los datos | Pregunta: *"¿Qué dato viaja por esa línea?"* Si no hay, no es un flujo |
+| Confunden proceso con almacén | Criterio: *¿ejecuta código?* → proceso; *¿solo guarda?* → almacén |
+| Olvidan los terceros | Pídeles que relean la descripción buscando "externo" |
+| Dibujan todo conectado con todo | Recuérdales: solo hay flujo si hay un dato que viaja |
+| No ponen fronteras o ponen demasiadas | Máximo 3-4 en este ejercicio. Cada una debe cambiar el nivel de confianza |
+| Confunden superficie con vector | Vector = un camino; superficie = el conjunto |
+| DFD demasiado detallado | Que agrupen componentes de bajo nivel en un solo proceso |
+| DFD demasiado pobre | Exige al menos 10 flujos etiquetados |
+| Un grupo se bloquea | Usa las pistas de B.2.4 |
+| Vas mal de tiempo | Facilita la tabla de flujos (Plan B) y recorta el debate final a una sola pregunta |
+| Te sobra tiempo | Reto del desarrollador y la cadena de suministro |
+
+ 
+## B.5 Solución orientativa
+ 
+### B.5.1 Ficha de características de TiendaLocal
+ 
+| Característica | TiendaLocal |
+|---|---|
+| **Tipo de aplicación** | Híbrida: web pública, app móvil, API REST, panel de administración y chatbot con LLM |
+| **Exposición** | Internet pública, 24/7. El panel de administración también está expuesto |
+| **Datos que trata** | Datos personales de clientes (RGPD), pedidos, contraseñas (hash), conversaciones del chatbot. No almacena datos de tarjeta |
+| **Usuarios y roles** | Anónimos, clientes registrados, personal (administración), desarrollador, sistemas externos (pasarela) |
+| **Tecnología y dependencias** | Contenedores Docker, librerías de terceros en web, API y app móvil |
+| **Terceros e integraciones** | Pasarela de pago, servicio de correo, proveedor del LLM, GitHub, hosting en la nube, almacenamiento de copias |
+| **Entorno de despliegue** | Un único servidor en la nube: **punto único de fallo** |
+| **Equipo y ciclo de vida** | Cuatro personas y un desarrollador freelance, sin equipo de seguridad dedicado |
+ 
+### B.5.2 Elementos y flujos del DFD
+ 
+**Entidades externas:** E1 Cliente (navegador) · E2 Cliente (app móvil) · E3 Personal de TiendaLocal · E4 Pasarela de pago · E5 Servicio de correo · E6 Proveedor del LLM
+ 
+**Procesos:** P1 Web pública · P2 API REST · P3 Panel de administración · P4 Chatbot
+ 
+**Almacenes:** S1 Base de datos · S2 Copias de seguridad (externo)
+ 
+| Flujo | Origen → Destino | Datos que transporta |
+|---|---|---|
+| F1 | E1 → P1 | Navegación, registro, login, carrito |
+| F2 | P1 → P2 | Peticiones JSON con sesión |
+| F3 | E2 → P2 | Peticiones autenticadas con token |
+| F4 | P2 ↔ S1 | Consultas y escrituras (clientes, pedidos, productos) |
+| F5 | P2 → E4 | Solicitud de pago (importe, referencia) |
+| F6 | E4 → P2 | Confirmación de pago (*webhook*) |
+| F7 | P2 → E5 | Correo de confirmación (datos del pedido) |
+| F8 | E3 → P3 | Credenciales y acciones de gestión |
+| F9 | P3 → P2 | Operaciones privilegiadas |
+| F10 | E1 → P4 | Mensajes del cliente (texto libre) |
+| F11 | P4 → E6 | Mensaje y contexto enviado al modelo |
+| F12 | P4 → P2 | Consulta del estado de un pedido |
+| F13 | S1 → S2 | Copia diaria (a través de un proceso de copia) |
+ 
+> *Nota:* F13 va de un almacén a otro. Si quieres ser estricto con la regla de A.5, puedes añadir un proceso **P5 Copia de seguridad** entre ambos. Es un buen punto para hacer notar la regla a quien la haya olvidado.
+ 
+### B.5.3 Diagrama (Mermaid)
+ 
+```{mermaid}
+flowchart LR
+  subgraph NC["Zona no confiable: internet y dispositivos"]
+    E1["E1 Cliente (navegador)"]
+    E2["E2 Cliente (app móvil)"]
+    E3["E3 Personal de TiendaLocal"]
+  end
+  subgraph SRV["Infraestructura TiendaLocal (servidor en la nube)"]
+    P1(["P1 Web pública"])
+    P2(["P2 API REST"])
+    P3(["P3 Panel de administración"])
+    P4(["P4 Chatbot"])
+    subgraph DAT["Zona de datos"]
+      S1[("S1 Base de datos")]
+    end
+  end
+  subgraph TER["Terceros"]
+    E4["E4 Pasarela de pago"]
+    E5["E5 Servicio de correo"]
+    E6["E6 Proveedor del LLM"]
+    S2[("S2 Copias de seguridad")]
+  end
+  E1 -->|"F1 navegación, login, carrito"| P1
+  P1 -->|"F2 peticiones JSON y sesión"| P2
+  E2 -->|"F3 peticiones con token"| P2
+  P2 <-->|"F4 consultas y escrituras"| S1
+  P2 -->|"F5 solicitud de pago"| E4
+  E4 -->|"F6 confirmación (webhook)"| P2
+  P2 -->|"F7 correos de pedido"| E5
+  E3 -->|"F8 credenciales y gestión"| P3
+  P3 -->|"F9 operaciones privilegiadas"| P2
+  E1 -->|"F10 mensajes de chat"| P4
+  P4 -->|"F11 mensaje y contexto"| E6
+  P4 -->|"F12 consulta de pedido"| P2
+  S1 -->|"F13 copia diaria"| S2
+```
+ 
+### B.5.4 Fronteras de confianza
+ 
+| ID | Separa… | Flujos que la cruzan | Qué habría que verificar al cruzarla |
+|---|---|---|---|
+| **TB1** | Internet y dispositivos de usuarios ↔ infraestructura de TiendaLocal | F1, F3, F8, F10 | Autenticación, autorización, validación de entradas, límite de intentos |
+| **TB2** | Aplicación ↔ zona de datos | F4 | Consultas parametrizadas, permisos mínimos de la cuenta de base de datos |
+| **TB3** | TiendaLocal ↔ terceros | F5, F6, F7, F11, F13 | Autenticidad del webhook, cifrado en tránsito, qué datos se envían (minimización) |
+ 
+### B.5.5 Puntos de entrada
+ 
+| ID | Punto de entrada | Flujo | Tipo de vector | ¿Quién lo usa? |
+|---|---|---|---|---|
+| **EP1** | Formularios de la web (login, registro, búsqueda, carrito) | F1 | Formularios y campos de entrada | Anónimos y clientes |
+| **EP2** | API REST (todos los endpoints) | F2, F3 | API expuesta | Web, app móvil y cualquiera que la llame directamente |
+| **EP3** | *Webhook* de la pasarela de pago | F6 | Entrada desde un tercero | Pasarela (debe verificarse su autenticidad) |
+| **EP4** | Panel de administración accesible desde internet | F8, F9 | Credenciales robadas, *phishing*, fuerza bruta | Personal |
+| **EP5** | Chat del asistente | F10 | Interfaz de lenguaje natural (*prompt injection*) | Cualquier visitante |
+| **EP6** | App móvil (binario y tráfico) | F3 | Análisis del binario en el dispositivo del atacante; tráfico interceptable | Clientes |
+| **EP7** | Acceso administrativo al servidor | — | Credenciales o claves robadas | Desarrollador |
+| **EP8** | Repositorio, dependencias y despliegue | — | Cadena de suministro; secretos en el repositorio | Desarrollador |
+| **EP9** | Cuentas y correo del personal | — | Ingeniería social | Personal |
+| **EP10** | Acceso al almacenamiento de copias | F13 | Credenciales del servicio externo | Proceso de copia |
+ 
+### Puntos que conviene destacar
+ 
+1. **EP1 a EP6** aparecen en el DFD. **EP7 a EP9 no**: son superficie humana y de cadena de suministro. Es la mejor ocasión para decir que el DFD es una herramienta, no la superficie completa.
+2. **El panel de administración (EP4) es un buen candidato a reducir superficie**: restringirlo por IP o VPN y exigir verificación en dos pasos.
+3. **El webhook (EP3) es una entrada que se suele olvidar** porque viene de un tercero "de confianza". Todo lo que cruza TB3 hacia dentro debe verificarse.
+4. **El chatbot (EP5)** introduce una superficie nueva (el lenguaje natural) y además envía datos a un tercero. Enlaza con la UD4 y la Fase 11.
+5. **El servidor único** (ficha de características) concentra la superficie: si cae, cae todo. Conecta con la disponibilidad de la sesión 2.
+---
+ 
+::::
+
+:::: {.content-visible when-profile="docente"}
+
+# PARTE B · Guía docente STRIDE (solo perfil `docente`)
+
+## B.0 Ficha de la sesión
+
+| | |
+|---|---|
+| **Unidad** | UD3 · ¿Qué tenemos que proteger? |
+| **Sesión** | 5 de 7 (**120 min**) |
+| **Tema** | Modelado de amenazas con STRIDE sobre el DFD |
+| **Formato** | Dinámica inicial + exposición con ejemplo trabajado + taller en grupos por zonas |
+| **Producto** | Registro de amenazas de TiendaLocal (≥ 10 por grupo) |
+| **Se reutiliza en** | Sesión 6 (valoración y priorización), UD4 (requisitos), UD12 (Fase 2) |
+
+::: {.callout-important}
+## Es la sesión clave de la unidad
+Si tienes que recortar tiempo de alguna sesión, que no sea de ésta. Es el núcleo del entregable y el contenido que más reaparecerá en el resto del curso.
+:::
+
+### Objetivos de aprendizaje
+
+Al terminar la sesión, el alumnado será capaz de:
+
+1. Explicar qué es el **modelado de amenazas** y sus cuatro preguntas.
+2. Definir las seis categorías de **STRIDE** y relacionarlas con las propiedades de seguridad.
+3. Aplicar **STRIDE por elemento** sobre un DFD.
+4. **Redactar amenazas concretas** y enlazadas con elementos del DFD y con activos.
+5. Proponer una **idea inicial de mitigación** para cada una.
+
+### Conocimientos previos
+
+DFD numerado de la sesión 4 (cada grupo debe tenerlo), inventario con CIA y vocabulario del riesgo.
+
+### Materiales
+
+- La Parte A proyectada o impresa (sobre todo las tablas A.3, A.4 y A.5).
+- DFD de cada grupo; **copia del DFD de la solución (sesión 4, B.5)** por si algún grupo no lo tiene.
+- Plantilla del registro de amenazas en hoja de cálculo o documento compartido, con una pestaña o bloque por zona.
+- Solucionario (B.5) solo para ti hasta el final.
+
+---
+
+## B.1 Cronograma
+
+| Minutos | Bloque | Qué se hace | Modalidad |
+|---|---|---|---|
+| 0-10 | Repaso y gancho | Comprobar que todos tienen el DFD; recordar el recorrido de la unidad | Docente |
+| 10-25 | Activación | "¿Qué puede salir mal en el login?" sin método, y luego con método | Participativa |
+| 25-55 | Teoría | Cuatro preguntas, STRIDE, STRIDE por elemento, redacción, ejemplo trabajado | Docente + preguntas |
+| 55-60 | Pausa | Descanso breve | — |
+| 60-100 | Taller | Análisis STRIDE por zonas en grupos | Grupos |
+| 100-115 | Puesta en común | Cada grupo presenta lo más relevante | Plenaria |
+| 115-120 | Cierre | Resumen y avance de la sesión 6 | Docente |
+
+---
+
+## B.2 Desarrollo detallado
+
+### B.2.1 Repaso y gancho (0-10 min)
+
+**Comprobación (3 min).** Antes de empezar, recorre los grupos y verifica que **todos tienen el DFD numerado**. Si alguno no lo tiene, entrega la versión de la solución y que lo use.
+
+**Repaso (3 min), preguntas orales:**
+
+1. *"¿Qué es una frontera de confianza? ¿Qué hay que hacer cuando algo la cruza?"*
+2. *"¿Cuál era el punto de entrada de TiendaLocal que más os preocupaba?"*
+
+**Gancho (4 min).** Muestra el cuadro de A.1 y cuenta el hilo de la unidad: *"Sabemos qué protegemos, de qué manera se puede dañar, cómo se llaman las piezas del riesgo y tenemos un mapa. Hoy usamos el mapa para encontrar sistemáticamente lo que puede salir mal. Y al final de la sesión habréis construido el documento más importante de la unidad."*
+
+### B.2.2 Activación: ¿qué puede salir mal en el login? (10-25 min)
+
+**Objetivo:** que sientan la **necesidad** del método antes de presentarlo.
+
+**Mecánica:**
+
+1. **Sin método (5 min).** Proyecta solo el flujo **F1** (E1 → P1: credenciales) y pregunta: *"¿Qué puede salir mal aquí?"* Cada grupo anota todo lo que se les ocurra en un papel. No les des pistas.
+2. **Puesta en común rápida (4 min).** Escribe en la pizarra las ideas que vayan saliendo, sin ordenar.
+3. **Con método (5 min).** Dibuja seis columnas (S, T, R, I, D, E) y pide que ubiquen cada idea. Observa qué columnas quedan **vacías o casi vacías**.
+4. **Reflexión (1 min).** *"¿Qué columnas han quedado flojas? Eso es lo que nos pasa cuando improvisamos: nos quedamos con lo evidente. Un método nos obliga a mirar donde no habríamos mirado."*
+
+**Respuestas probables, y cómo encajan:**
+
+| Idea del alumnado | Categoría |
+|---|---|
+| "Que prueben contraseñas hasta acertar" | **S** |
+| "Que cambien datos en la petición o inyecten código" | **T** |
+| "Que alguien robe las contraseñas al escribirlas o por el camino" | **I** |
+| "Que se caiga el login" | **D** |
+| "Que alguien entre y haga cosas que no debe" | **E** |
+| *(casi nunca sale)* "Que alguien acceda y luego niegue que fue él / no haya registro" | **R** |
+
+La columna **R** suele quedarse vacía. Ese es el gancho para la teoría.
+
+### B.2.3 Teoría (25-55 min)
+
+Sigue la Parte A. Guion por tramos:
+
+| Min | Tramo | Qué hacer |
+|---|---|---|
+| 25-30 | A.2 Modelado de amenazas | Explica las cuatro preguntas y recuerda en cuál estamos. Insiste en "cuanto antes, mejor" y en que **se repite**. |
+| 30-42 | A.3 STRIDE | Recorre las seis letras. Para cada una: pregunta clave + ejemplo + control típico. Relaciona con CIA. Haz la **comprobación rápida** (abajo) al final. |
+| 42-46 | A.4 STRIDE por elemento | Explica la tabla y por qué no se aplican todas las letras a todo. Recomienda empezar por lo que cruza fronteras. |
+| 46-50 | A.5 Redacción | Proyecta los ejemplos mal/bien. **Haz que ellos corrijan una amenaza vaga** ("el servidor se cae"). |
+| 50-55 | Ejemplo trabajado | Resuelve **F6** completo en la pizarra (abajo). |
+
+**Comprobación rápida (2 min).** Lee cada frase y pide que levanten la letra (en voz alta o con papel):
+
+| # | Frase | Respuesta |
+|---|---|---|
+| 1 | "Alguien inicia sesión con la cuenta de otra persona" | **S** |
+| 2 | "Cambian el importe en una petición" | **T** |
+| 3 | "Un empleado borra un registro y niega haberlo hecho" | **R** |
+| 4 | "Un mensaje de error muestra la consulta SQL" | **I** |
+| 5 | "La API se satura con millones de peticiones" | **D** |
+| 6 | "Un cliente consigue entrar al panel de administración" | **E** |
+
+**Ejemplo trabajado para la pizarra: F6 (webhook de la pasarela → API).**
+
+Pregunta: *"Este flujo cruza TB3 hacia dentro. ¿Qué puede salir mal?"* Con la tabla A.4 (flujo: T, I, D; el receptor, P2, es un proceso: S, T, R, I, D, E):
+
+| STRIDE | Amenaza (formato A.5) | Activo y prop. | Mitigación |
+|---|---|---|---|
+| **S** | Un atacante puede enviar llamadas falsas al endpoint del *webhook* de **P2**, aprovechando que no se verifica el origen, lo que marca pedidos como pagados sin cobrarlos | A11 (I) | Verificar firma o origen del mensaje; confirmar con la pasarela |
+| **T** | Un atacante puede alterar el importe o el estado en el mensaje de **F6**, porque no está firmado, lo que falsea el pago registrado | A02 (I) | Firma del mensaje; comparar con el pedido |
+| **R** | La pasarela o un atacante puede negar haber enviado una confirmación, porque **P2** no registra los *webhooks* recibidos | A02 (trazabilidad) | Registro de cada *webhook* con fecha y contenido |
+| **I** | Los *webhooks* con datos de pedidos pueden quedar en registros accesibles a quien no debería | A01 (C) | Minimizar y proteger los logs |
+| **D** | Un atacante puede inundar el *endpoint* del *webhook*, impidiendo procesar confirmaciones legítimas | A11 (D) | Límite de peticiones y cola de procesamiento |
+| **E** | El *endpoint* del *webhook* tiene permiso para cambiar el estado de pedidos sin ninguna otra comprobación | A02 (I) | Permisos mínimos para ese *endpoint* |
+
+Con este ejemplo ven **cuánto sale de un solo flujo**: seis amenazas.
+
+::: {.callout-warning}
+## Trampa frecuente
+Alguien dirá *"pero esto ya lo hace la pasarela, es de confianza"*. Respuesta: la frontera TB3 se cruza en **ambos sentidos**. Que la pasarela sea fiable no significa que lo que llega a nuestro *endpoint* venga de ella. Esa es precisamente la amenaza **S**.
+:::
+
+### B.2.4 Pausa (55-60 min)
+
+Aprovecha para repartir las zonas (ver B.2.5) y dejar abierto el documento compartido.
+
+### B.2.5 Taller (60-100 min)
+
+**Organización:** los mismos grupos, **cada uno con una zona** (tabla A.8).
+
+**Cómo repartir las zonas según el número de grupos:**
+
+| Grupos | Reparto |
+|---|---|
+| 6 | Una zona por grupo |
+| Menos de 6 | Agrupa zonas contiguas (por ejemplo Z1+Z2, Z3+Z4, Z5+Z6) |
+| Más de 6 | **Duplica zonas**: dos grupos analizan la misma de forma independiente. Luego comparas coberturas, y es muy instructivo |
+
+**Consigna (léela en voz alta):**
+
+> "Sois el equipo de seguridad y vais a repartiros el DFD. Cada grupo es responsable de una zona. Tenéis que encontrar al menos diez amenazas concretas, con al menos cuatro categorías STRIDE distintas, bien redactadas y ligadas a un elemento del DFD y a un activo. Tenéis 40 minutos, y al final pasamos todas las filas al registro común."
+
+**Reparto de tiempo:**
+
+| Minutos | Qué hacen |
+|---|---|
+| 60-65 | Releer su zona, recordar activos afectados y repartir elementos entre los miembros |
+| 65-92 | Identificar y redactar amenazas |
+| 92-97 | Revisar calidad, elegir las 3 más graves |
+| 97-100 | Pasar las filas al registro común |
+
+**Qué hacer mientras tanto:**
+
+Circula y pregunta, no des respuestas:
+
+- *"¿Qué letra de STRIDE estáis usando menos?"*
+- *"Si fueras el atacante, ¿qué harías primero aquí?"*
+- *"¿Quién es el actor? ¿Qué debilidad aprovecha?"* (si la redacción es vaga)
+- *"¿Qué activo se pierde y qué propiedad?"* (para anclarlo al inventario)
+- *"¿Qué pasa si la persona que lo usa no es malintencionada?"* (para ir más allá del atacante externo)
+
+**Pistas si se bloquean:**
+
+1. Tomad **un elemento** y recorred **las seis letras** una a una, con la pregunta clave de A.3.
+2. Empezad por los **flujos que cruzan fronteras**.
+3. Mirad el **punto de entrada** de vuestra zona (sesión 4) y preguntad *"¿cómo lo abusaría un atacante?"*
+4. Si hay bloqueo con una letra, saltadla y volved a ella al final.
+
+**Reto para grupos rápidos:** relacionar dos amenazas de su zona en una **cadena de ataque** (por ejemplo, phishing del empleado → acceso al panel → modificación de precios).
+
+### B.2.6 Puesta en común (100-115 min)
+
+**Dinámica (12-15 min):**
+
+1. **Cada grupo presenta 2 minutos:** su zona, 2 o 3 amenazas más graves y por qué.
+2. Los demás grupos hacen **una pregunta o añaden una amenaza** que hayan echado en falta.
+3. Al final, proyecta el **recuento de amenazas por letra STRIDE** del registro común (si usas hoja de cálculo, un filtrado rápido basta). Pregunta: *"¿Cuál es la letra menos frecuente?"* Probablemente **R** o **E**.
+4. Cierra con: *"Lo que no se ve en el mapa de amenazas no se protege. Las letras que menos aparecen suelen ser los puntos ciegos del equipo."*
+
+**Mensajes clave:**
+
+- **STRIDE no es una lista de ataques**: es una lista de preguntas para no dejarte nada.
+- La **calidad de la redacción** determina si la amenaza sirve más adelante para generar un requisito.
+- **No todas las amenazas son de atacantes externos**: también hay errores, abusos internos y fallos de terceros.
+- Esto **se repite**: el modelo es un documento vivo.
+
+### B.2.7 Cierre y avance (115-120 min)
+
+**Resumen en 3 frases:**
+
+1. El modelado de amenazas se resume en cuatro preguntas; hoy hemos trabajado sobre todo la segunda: **¿qué puede salir mal?**
+2. **STRIDE** nos da seis categorías para buscar de forma sistemática.
+3. Una buena amenaza es **concreta** y está ligada a un **elemento del DFD** y a un **activo**.
+
+**Avance de la sesión 6:**
+
+> "Ya tenemos una lista larga de amenazas. Pero no podemos arreglarlo todo. En la próxima sesión **valoraremos** cada una con impacto y probabilidad, la **ordenaremos**, decidiremos qué hacer con cada riesgo y escribiremos los primeros **requisitos de seguridad**."
+
+**Tarea (para ti, no para ellos):** consolida el **registro común**: unifica duplicados, corrige redacciones y asigna IDs únicos (T01, T02…). Súbelo antes de la sesión 6 con las columnas de **impacto, probabilidad y riesgo** vacías. Si no quieres consolidarlo tú, usa el de la solución (B.5) como base y añade las aportaciones de los grupos.
+
+---
+
+## B.3 Dificultades previsibles
+
+| Situación | Qué hacer |
+|---|---|
+| Redactan amenazas vagas ("hackeo", "robo de datos") | Que apliquen el formato de A.5 y respondan: *¿quién? ¿qué hace? ¿dónde? ¿con qué consecuencia?* |
+| Solo identifican ataques externos | Pregunta por errores, empleados y terceros |
+| Se obsesionan con la letra "correcta" | Recuerda la nota de A.3: la clasificación no es única, lo importante es identificar la amenaza |
+| Todas las amenazas son T o I | Pídeles que busquen al menos una de R, otra de E y otra de D |
+| Confunden amenaza con vulnerabilidad | La vulnerabilidad es la debilidad, y forma parte de la amenaza ("aprovechando que…") |
+| Escriben mitigaciones muy técnicas | Basta una idea ("validar en el servidor"); no hace falta detalle |
+| Un grupo termina muy pronto | Reto de la cadena de ataque, o pídele que revise la zona de otro grupo |
+| Un grupo se bloquea | Usa las pistas de B.2.5 |
+| El registro compartido se desordena | Una sola persona por grupo es la responsable de pasar las filas |
+| Vas mal de tiempo | Reduce la activación a 10 minutos y el mínimo de amenazas a 8 |
+| Te sobra tiempo | Cadenas de ataque, o que cada grupo revise las amenazas de otro |
+
+---
+
+## B.4 Evaluación
+
+El registro de amenazas es el **entregable principal de la unidad**. Rúbrica sencilla, aplicable a cada grupo:
+
+| Criterio | Insuficiente | Suficiente | Excelente |
+|---|---|---|---|
+| **Cobertura STRIDE** | 1-2 categorías | 4 categorías | Las seis, con atención a R y E |
+| **Calidad de redacción** | Vagas, sin actor ni consecuencia | Mayoría con el formato A.5 | Todas concretas, precisas y comprensibles |
+| **Trazabilidad** | Sin enlazar | Elemento del DFD o activo enlazado | Elemento, activo y propiedad enlazados y coherentes |
+| **Variedad de actores** | Solo atacante externo | Incluye alguna amenaza interna o no maliciosa | Incluye terceros, errores y abuso de personas con acceso |
+| **Mitigaciones** | Ausentes o irrelevantes | Idea razonable por amenaza | Ideas variadas, realistas y coherentes con la categoría |
+| **Priorización provisional** | No marcan | Marcan 3 | Marcan 3 y las justifican |
+
+---
+
+## B.5 Solucionario orientativo
+
+Este registro **no es el único posible**. Úsalo como referencia y como base del registro consolidado para la sesión 6.
+
+*Clave: **A.. (C/I/D)** = activo del inventario y propiedad afectada. La clasificación STRIDE es orientativa: varias amenazas podrían encajar en más de una letra.*
+
+### Z1 · Web y login (E1, P1, F1, F2)
+
+| ID | Elem. | STRIDE | Amenaza | Activo y prop. | Idea de mitigación |
+|---|---|---|---|---|---|
+| T01 | F1 | **S** | Un atacante automatizado puede probar credenciales filtradas contra el login de **P1**, porque no hay límite de intentos ni segundo factor, lo que da acceso a cuentas de clientes | A01 (C) | Límite de intentos, MFA, detección de credenciales filtradas |
+| T02 | F1 | **T** | Un usuario malintencionado puede modificar el precio o el identificador en las peticiones del carrito, porque el servidor confía en lo que envía el navegador, lo que altera pedidos | A02 (I) | Validar y recalcular siempre en el servidor |
+| T03 | F1 | **I** | Un atacante en una red wifi pública puede interceptar sesiones y datos si el tráfico no va cifrado, lo que expone datos de clientes | A01 (C) | HTTPS en todo el sitio, HSTS |
+| T04 | P1 | **T** | Un atacante puede introducir código en un campo que luego se muestra a otros usuarios (XSS), porque no se codifica la salida, lo que roba sesiones o altera la página | A01 (C/I) | Codificación de salida, política CSP |
+| T05 | P1 | **D** | Un atacante puede saturar la web pública con tráfico masivo, lo que deja el negocio sin servicio | A10 (D) | CDN, *rate limiting*, WAF |
+| T06 | P1 | **R** | Un cliente puede negar haber cambiado su dirección de envío tras una devolución, porque no se registran los cambios de cuenta | A02 (trazabilidad) | Registro de auditoría de acciones de cuenta |
+
+### Z2 · API y base de datos (P2, S1, F2, F4)
+
+| ID | Elem. | STRIDE | Amenaza | Activo y prop. | Idea de mitigación |
+|---|---|---|---|---|---|
+| T07 | P2 | **E** | Un cliente autenticado puede cambiar el identificador de pedido en una petición y ver pedidos de otros, porque la API no comprueba que el pedido sea suyo, lo que filtra datos ajenos (también **I**) | A02, A01 (C) | Autorización por objeto en el servidor |
+| T08 | F4 | **T** | Un atacante puede inyectar SQL a través de parámetros de búsqueda, porque las consultas se construyen concatenando texto, lo que extrae o modifica datos | A01, A02 (C/I) | Consultas parametrizadas |
+| T09 | P2 | **I** | Un atacante puede provocar errores que muestran trazas y datos internos, lo que facilita ataques posteriores y filtra datos | A05 (C) | Mensajes de error genéricos; logs sin datos sensibles |
+| T10 | P2 | **D** | Un atacante puede enviar peticiones masivas o muy costosas a la API, porque no hay límites, lo que agota recursos | A10 (D) | *Rate limiting*, paginación y límites de tamaño |
+| T11 | S1 | **I** | Un atacante con acceso al servidor puede leer directamente la base de datos, porque la cuenta de la API tiene permisos excesivos y no hay cifrado en reposo, lo que expone todos los datos | A01, A03 (C) | Mínimo privilegio, red restringida, cifrado en reposo |
+| T12 | S1 | **T** | Si la cuenta de la API se compromete, puede borrar o alterar datos, porque tiene permisos de escritura totales | A02 (I) | Cuentas separadas con permisos mínimos |
+| T13 | P2 | **R** | Un empleado puede negar haber cambiado el estado de un pedido, porque no se registra quién lo hizo | A02 (trazabilidad) | Registro de auditoría con usuario identificado |
+
+### Z3 · Pagos y terceros (E4, E5, F5, F6, F7, TB3)
+
+| ID | Elem. | STRIDE | Amenaza | Activo y prop. | Idea de mitigación |
+|---|---|---|---|---|---|
+| T14 | F6 | **S** | Un atacante puede enviar *webhooks* falsos haciéndose pasar por la pasarela, porque no se verifica el origen, lo que marca pedidos como pagados | A11 (I) | Verificar firma/origen; confirmar con la pasarela |
+| T15 | F6 | **T** | Un atacante puede alterar el importe o el estado en el mensaje, porque no está firmado, lo que falsea el pago registrado | A02 (I) | Firma del mensaje; comparar con el pedido |
+| T16 | F5 | **I** | La clave API de la pasarela puede quedar expuesta en código, logs o variables, lo que permite a un atacante operar con ella | A15 (C) | Gestión de secretos, rotación, permisos mínimos |
+| T17 | F6 | **D** | Un atacante puede inundar el *endpoint* del webhook, lo que impide procesar confirmaciones legítimas | A11 (D) | Límite de peticiones y cola |
+| T18 | F7 | **I** | Los correos de confirmación pueden enviarse a un destinatario equivocado o con más datos de los necesarios, lo que filtra información de pedidos | A01 (C) | Minimizar el contenido, verificar destinatarios |
+| T19 | E5 | **S** | Un atacante puede suplantar el dominio de TiendaLocal para enviar correos de *phishing*, porque no hay protección del dominio de correo, lo que daña a clientes y reputación | Reputación | SPF, DKIM y DMARC |
+| T20 | E4 | **D** | Una caída de la pasarela impide cobrar, lo que para las ventas | A11 (D) | Mensajes claros, reintentos, plan alternativo |
+
+### Z4 · Panel de administración (E3, P3, F8, F9)
+
+| ID | Elem. | STRIDE | Amenaza | Activo y prop. | Idea de mitigación |
+|---|---|---|---|---|---|
+| T21 | F8 | **S** | Un atacante puede hacerse pasar por un empleado mediante *phishing* o credenciales robadas, porque el panel solo pide usuario y contraseña, lo que da acceso privilegiado | A16 (C) | MFA, formación, restringir por IP o VPN |
+| T22 | P3 | **E** | Un empleado de logística puede usar funciones de administración (cambiar precios, borrar usuarios), porque todos tienen el mismo rol, lo que altera el negocio | A04 (I) | Roles con mínimo privilegio |
+| T23 | P3 | **T** | Un atacante con una sesión robada puede modificar precios o direcciones de envío, lo que causa pérdidas | A04, A02 (I) | MFA en acciones sensibles, expiración de sesión |
+| T24 | P3 | **R** | Un empleado puede negar un cambio, porque las cuentas se comparten y no hay registro, lo que impide investigar | A02 (trazabilidad) | Cuentas individuales y logs de auditoría |
+| T25 | P3 | **I** | Un atacante puede enumerar usuarios o ver datos de clientes si alcanza el panel, porque está expuesto a internet | A01 (C) | No exponer el panel o restringirlo |
+| T26 | P3 | **D** | Un atacante puede provocar el bloqueo de cuentas del personal con intentos fallidos, lo que impide gestionar pedidos | A10 (D) | Bloqueo inteligente, MFA |
+
+### Z5 · Chatbot (P4, E6, F10, F11, F12)
+
+| ID | Elem. | STRIDE | Amenaza | Activo y prop. | Idea de mitigación |
+|---|---|---|---|---|---|
+| T27 | F10 | **T** | Un usuario puede enviar instrucciones maliciosas que alteran el comportamiento del chatbot (*prompt injection*), lo que lo hace actuar fuera de lo previsto | A18 (I) | Separar instrucciones y datos; limitar capacidades; validar salidas |
+| T28 | F12 | **E** | El chatbot puede consultar pedidos de cualquier cliente, porque la API no comprueba la identidad del usuario que pregunta, lo que filtra datos ajenos | A01, A02 (C) | Pasar la identidad del usuario y autorizar por usuario |
+| T29 | F11 | **I** | Se pueden enviar al proveedor del LLM datos personales innecesarios, lo que los expone a un tercero | A06, A01 (C) | Minimizar o anonimizar el contexto; acuerdos con el proveedor |
+| T30 | P4 | **I** | Un usuario puede extraer el *prompt* de sistema con preguntas, lo que revela configuración y posibles secretos | A18 (C) | No incluir secretos en el *prompt* |
+| T31 | P4 | **D** | Un usuario puede abusar del chatbot para agotar la cuota o generar costes, lo que deja el servicio sin capacidad | A10 (D) | Límites por usuario y presupuesto |
+| T32 | P4 | **R** | Sin registro adecuado de conversaciones y acciones, no se puede investigar un abuso (a equilibrar con la minimización de datos del RGPD) | A06 (trazabilidad) | Registro mínimo y justificado de acciones |
+
+### Z6 · App móvil y copias de seguridad (E2, F3, S2, F13)
+
+| ID | Elem. | STRIDE | Amenaza | Activo y prop. | Idea de mitigación |
+|---|---|---|---|---|---|
+| T33 | E2 | **I** | Un atacante puede analizar el binario de la app y extraer claves o *endpoints* internos incrustados, lo que facilita ataques a la API | A08, A15 (C) | No incrustar secretos en la app |
+| T34 | F3 | **T** | Un atacante puede interceptar y modificar el tráfico de la app con un proxy, lo que altera peticiones | A02 (I) | TLS, validación en el servidor, *certificate pinning* como refuerzo |
+| T35 | E2 | **S** | Un atacante puede publicar una app falsa que imita a la de TiendaLocal y roba credenciales, lo que daña a clientes y reputación | A08, A01 (C) | Vigilancia de tiendas de apps; comunicar solo canales oficiales |
+| T36 | S2 | **I** | Un atacante puede acceder al almacenamiento de copias, porque las credenciales son débiles o está mal configurado, lo que expone toda la base de datos | A14 (C) | Cifrado de copias, credenciales separadas, MFA |
+| T37 | S2 | **T** | Un atacante puede modificar o borrar las copias antes de lanzar un *ransomware*, lo que impide recuperarse | A14 (I/D) | Copias inmutables o desconectadas, versionado |
+| T38 | F13 | **D** | Las copias pueden no ser restaurables porque nunca se ha probado la restauración, lo que impide recuperar el servicio tras un incidente | A14 (D) | Pruebas periódicas de restauración |
+
+### Puntos que conviene destacar
+
+1. **El webhook (F6) genera seis amenazas por sí solo.** Es un buen recordatorio de que los flujos que cruzan fronteras son los más fértiles.
+2. **La letra R (repudio) suele aparecer poco** (aquí T06, T13, T24, T32). Es la que más cuesta al alumnado y casi siempre se resuelve con **registros de auditoría**.
+3. **Las amenazas internas y no maliciosas importan**: T22 (rol único), T24 (cuentas compartidas), T38 (copias no probadas).
+4. **El chatbot (Z5)** muestra cómo STRIDE sigue sirviendo con tecnologías nuevas: *prompt injection* es **T**, un chatbot con permisos excesivos es **E**.
+5. **Las amenazas se encadenan.** Por ejemplo: T21 (phishing) → T23 (modificar precios) → T24 (sin trazabilidad). Es el mejor ejemplo para el reto de cadenas.
+6. **Varias amenazas se resuelven con el mismo control** (autorización por usuario, registros de auditoría, gestión de secretos). Es la antesala de la sesión 6 y de los requisitos en la UD4.
+
+---
+
+## B.6 Notas para tu primer año
+
+- **No corrijas en exceso la letra STRIDE.** Es una guía, no un examen. Si la amenaza está bien redactada y es real, vale aunque la categoría sea discutible.
+- **Prioriza la calidad de la redacción.** Una amenaza bien escrita se convierte fácilmente en un requisito; una vaga, no. Si solo puedes revisar algo, revisa eso.
+- **Controla el reloj del taller.** Cuarenta minutos pasan rápido. Avisa a los 20 y a los 35 minutos.
+- **Hay que preparar el registro compartido antes de la sesión.** Una hoja de cálculo con una pestaña por zona y las columnas de la plantilla evita el caos al final.
+- **Si dos grupos tienen la misma zona, aprovéchalo.** Comparar lo que ha visto cada uno es la mejor demostración de por qué se trabaja en equipo y se revisa (pregunta 4 del modelado de amenazas).
+- **Anticipa la pregunta "¿y cómo sé que no se me ha olvidado nada?".** Respuesta preparada: *"No lo sabes: no existe un modelo completo. Por eso es un documento vivo que se revisa cuando el sistema cambia, y por eso se trabaja con método y en equipo."*
+- **Para tu propia preparación:** haz tú el ejercicio de una zona antes de la sesión. Te dará una idea realista de cuánto cuesta y de dónde se atascarán.
+
+::::

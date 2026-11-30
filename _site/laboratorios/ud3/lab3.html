@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>UD3 · Lab 3 · DFD y STRIDE – Puesta en Producción Segura</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-1bdbca75b362e6c5a8c09207907ff998.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">🧪 Laboratorios</li><li class="breadcrumb-item"><a href="../../laboratorios/ud3/lab1.html">UD3</a></li><li class="breadcrumb-item"><a href="../../laboratorios/ud3/lab3.html">UD3 · Lab 3 · DFD y STRIDE</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Puesta en Producción Segura</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏠 Inicio</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">📚 Unidades</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../unidades/ud1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1-Del código a producción. ¿Qué significa que una aplicación sea segura?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../unidades/ud2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2-Testing. Encontrar problemas antes de produccion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../unidades/ud3/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3-¿Qué tenemos que proteger?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">🧪 Laboratorios</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">UD1</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud1/lab1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD1 · Lab 1 · ¿Dónde se ejecuta?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud1/lab2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD1 · Lab 2 · ¿Qué estamos ejecutando realmente?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud1/lab3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD1 · Lab 3 · ¿Podemos confiar en lo que nos envía el navegador?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">UD2</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud2/lab1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD2 · Lab 1 · Detectives del testing: encontrar defectos en una aplicación</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud2/lab2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD2 · Lab 2 · ¿Podemos confiar en este código?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud2/lab3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD2 · Lab 3 · ¿Podemos confiar en esta API?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud2/lab4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD2 · Lab 4 · E2E con PlayWright</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud2/lab5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD2 · Lab 5 · Análisis estático de seguridad con Semgrep</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud2/lab6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD2 · Lab 6 · Análisis dinámico de seguridad con OWASP ZAP</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">UD3</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud3/lab1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD3 · Lab 1 · Inventario de activos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud3/lab2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">UD3 · Lab 2 · Desmontar escenarios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../laboratorios/ud3/lab3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">UD3 · Lab 3 · DFD y STRIDE</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">🚀 Desafíos</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../desafios/desafio-01/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D1 · Eventia</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../proyecto-final/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🏆 Proyecto Final</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ia/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">🤖 IA</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../recursos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">📦 Recursos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../sobremi/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">😎 Sobre mí</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#laboratorio-dfd-y-stride" id="toc-laboratorio-dfd-y-stride" class="nav-link active" data-scroll-target="#laboratorio-dfd-y-stride">🔬 Laboratorio: DFD y STRIDE</a>
+  <ul class="collapse">
+  <li><a href="#el-dfd-de-tiendalocal" id="toc-el-dfd-de-tiendalocal" class="nav-link" data-scroll-target="#el-dfd-de-tiendalocal">El DFD de TiendaLocal</a>
+  <ul class="collapse">
+  <li><a href="#cómo-funciona-tiendalocal-descripción-para-dibujar" id="toc-cómo-funciona-tiendalocal-descripción-para-dibujar" class="nav-link" data-scroll-target="#cómo-funciona-tiendalocal-descripción-para-dibujar">Cómo funciona TiendaLocal (descripción para dibujar)</a></li>
+  <li><a href="#entregables" id="toc-entregables" class="nav-link" data-scroll-target="#entregables">Entregables</a></li>
+  <li><a href="#plantillas" id="toc-plantillas" class="nav-link" data-scroll-target="#plantillas">Plantillas</a></li>
+  </ul></li>
+  <li><a href="#taller-registro-de-amenazas-de-tiendalocal" id="toc-taller-registro-de-amenazas-de-tiendalocal" class="nav-link" data-scroll-target="#taller-registro-de-amenazas-de-tiendalocal">Taller: registro de amenazas de TiendaLocal</a>
+  <ul class="collapse">
+  <li><a href="#zonas" id="toc-zonas" class="nav-link" data-scroll-target="#zonas">Zonas</a></li>
+  <li><a href="#qué-hay-que-hacer" id="toc-qué-hay-que-hacer" class="nav-link" data-scroll-target="#qué-hay-que-hacer">Qué hay que hacer</a></li>
+  <li><a href="#plantilla" id="toc-plantilla" class="nav-link" data-scroll-target="#plantilla">Plantilla</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#parte-b-guía-docente-dfd-solo-perfil-docente" id="toc-parte-b-guía-docente-dfd-solo-perfil-docente" class="nav-link" data-scroll-target="#parte-b-guía-docente-dfd-solo-perfil-docente">PARTE B · Guía docente DFD (solo perfil <code>docente</code>)</a>
+  <ul class="collapse">
+  <li><a href="#b.3-dificultades-previsibles" id="toc-b.3-dificultades-previsibles" class="nav-link" data-scroll-target="#b.3-dificultades-previsibles">B.3 Dificultades previsibles</a></li>
+  <li><a href="#b.5-solución-orientativa" id="toc-b.5-solución-orientativa" class="nav-link" data-scroll-target="#b.5-solución-orientativa">B.5 Solución orientativa</a>
+  <ul class="collapse">
+  <li><a href="#b.5.1-ficha-de-características-de-tiendalocal" id="toc-b.5.1-ficha-de-características-de-tiendalocal" class="nav-link" data-scroll-target="#b.5.1-ficha-de-características-de-tiendalocal">B.5.1 Ficha de características de TiendaLocal</a></li>
+  <li><a href="#b.5.2-elementos-y-flujos-del-dfd" id="toc-b.5.2-elementos-y-flujos-del-dfd" class="nav-link" data-scroll-target="#b.5.2-elementos-y-flujos-del-dfd">B.5.2 Elementos y flujos del DFD</a></li>
+  <li><a href="#b.5.3-diagrama-mermaid" id="toc-b.5.3-diagrama-mermaid" class="nav-link" data-scroll-target="#b.5.3-diagrama-mermaid">B.5.3 Diagrama (Mermaid)</a></li>
+  <li><a href="#b.5.4-fronteras-de-confianza" id="toc-b.5.4-fronteras-de-confianza" class="nav-link" data-scroll-target="#b.5.4-fronteras-de-confianza">B.5.4 Fronteras de confianza</a></li>
+  <li><a href="#b.5.5-puntos-de-entrada" id="toc-b.5.5-puntos-de-entrada" class="nav-link" data-scroll-target="#b.5.5-puntos-de-entrada">B.5.5 Puntos de entrada</a></li>
+  <li><a href="#puntos-que-conviene-destacar" id="toc-puntos-que-conviene-destacar" class="nav-link" data-scroll-target="#puntos-que-conviene-destacar">Puntos que conviene destacar</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#parte-b-guía-docente-stride-solo-perfil-docente" id="toc-parte-b-guía-docente-stride-solo-perfil-docente" class="nav-link" data-scroll-target="#parte-b-guía-docente-stride-solo-perfil-docente">PARTE B · Guía docente STRIDE (solo perfil <code>docente</code>)</a>
+  <ul class="collapse">
+  <li><a href="#b.0-ficha-de-la-sesión" id="toc-b.0-ficha-de-la-sesión" class="nav-link" data-scroll-target="#b.0-ficha-de-la-sesión">B.0 Ficha de la sesión</a>
+  <ul class="collapse">
+  <li><a href="#objetivos-de-aprendizaje" id="toc-objetivos-de-aprendizaje" class="nav-link" data-scroll-target="#objetivos-de-aprendizaje">Objetivos de aprendizaje</a></li>
+  <li><a href="#conocimientos-previos" id="toc-conocimientos-previos" class="nav-link" data-scroll-target="#conocimientos-previos">Conocimientos previos</a></li>
+  <li><a href="#materiales" id="toc-materiales" class="nav-link" data-scroll-target="#materiales">Materiales</a></li>
+  </ul></li>
+  <li><a href="#b.1-cronograma" id="toc-b.1-cronograma" class="nav-link" data-scroll-target="#b.1-cronograma">B.1 Cronograma</a></li>
+  <li><a href="#b.2-desarrollo-detallado" id="toc-b.2-desarrollo-detallado" class="nav-link" data-scroll-target="#b.2-desarrollo-detallado">B.2 Desarrollo detallado</a>
+  <ul class="collapse">
+  <li><a href="#b.2.1-repaso-y-gancho-0-10-min" id="toc-b.2.1-repaso-y-gancho-0-10-min" class="nav-link" data-scroll-target="#b.2.1-repaso-y-gancho-0-10-min">B.2.1 Repaso y gancho (0-10 min)</a></li>
+  <li><a href="#b.2.2-activación-qué-puede-salir-mal-en-el-login-10-25-min" id="toc-b.2.2-activación-qué-puede-salir-mal-en-el-login-10-25-min" class="nav-link" data-scroll-target="#b.2.2-activación-qué-puede-salir-mal-en-el-login-10-25-min">B.2.2 Activación: ¿qué puede salir mal en el login? (10-25 min)</a></li>
+  <li><a href="#b.2.3-teoría-25-55-min" id="toc-b.2.3-teoría-25-55-min" class="nav-link" data-scroll-target="#b.2.3-teoría-25-55-min">B.2.3 Teoría (25-55 min)</a></li>
+  <li><a href="#b.2.4-pausa-55-60-min" id="toc-b.2.4-pausa-55-60-min" class="nav-link" data-scroll-target="#b.2.4-pausa-55-60-min">B.2.4 Pausa (55-60 min)</a></li>
+  <li><a href="#b.2.5-taller-60-100-min" id="toc-b.2.5-taller-60-100-min" class="nav-link" data-scroll-target="#b.2.5-taller-60-100-min">B.2.5 Taller (60-100 min)</a></li>
+  <li><a href="#b.2.6-puesta-en-común-100-115-min" id="toc-b.2.6-puesta-en-común-100-115-min" class="nav-link" data-scroll-target="#b.2.6-puesta-en-común-100-115-min">B.2.6 Puesta en común (100-115 min)</a></li>
+  <li><a href="#b.2.7-cierre-y-avance-115-120-min" id="toc-b.2.7-cierre-y-avance-115-120-min" class="nav-link" data-scroll-target="#b.2.7-cierre-y-avance-115-120-min">B.2.7 Cierre y avance (115-120 min)</a></li>
+  </ul></li>
+  <li><a href="#b.3-dificultades-previsibles-1" id="toc-b.3-dificultades-previsibles-1" class="nav-link" data-scroll-target="#b.3-dificultades-previsibles-1">B.3 Dificultades previsibles</a></li>
+  <li><a href="#b.4-evaluación" id="toc-b.4-evaluación" class="nav-link" data-scroll-target="#b.4-evaluación">B.4 Evaluación</a></li>
+  <li><a href="#b.5-solucionario-orientativo" id="toc-b.5-solucionario-orientativo" class="nav-link" data-scroll-target="#b.5-solucionario-orientativo">B.5 Solucionario orientativo</a>
+  <ul class="collapse">
+  <li><a href="#z1-web-y-login-e1-p1-f1-f2" id="toc-z1-web-y-login-e1-p1-f1-f2" class="nav-link" data-scroll-target="#z1-web-y-login-e1-p1-f1-f2">Z1 · Web y login (E1, P1, F1, F2)</a></li>
+  <li><a href="#z2-api-y-base-de-datos-p2-s1-f2-f4" id="toc-z2-api-y-base-de-datos-p2-s1-f2-f4" class="nav-link" data-scroll-target="#z2-api-y-base-de-datos-p2-s1-f2-f4">Z2 · API y base de datos (P2, S1, F2, F4)</a></li>
+  <li><a href="#z3-pagos-y-terceros-e4-e5-f5-f6-f7-tb3" id="toc-z3-pagos-y-terceros-e4-e5-f5-f6-f7-tb3" class="nav-link" data-scroll-target="#z3-pagos-y-terceros-e4-e5-f5-f6-f7-tb3">Z3 · Pagos y terceros (E4, E5, F5, F6, F7, TB3)</a></li>
+  <li><a href="#z4-panel-de-administración-e3-p3-f8-f9" id="toc-z4-panel-de-administración-e3-p3-f8-f9" class="nav-link" data-scroll-target="#z4-panel-de-administración-e3-p3-f8-f9">Z4 · Panel de administración (E3, P3, F8, F9)</a></li>
+  <li><a href="#z5-chatbot-p4-e6-f10-f11-f12" id="toc-z5-chatbot-p4-e6-f10-f11-f12" class="nav-link" data-scroll-target="#z5-chatbot-p4-e6-f10-f11-f12">Z5 · Chatbot (P4, E6, F10, F11, F12)</a></li>
+  <li><a href="#z6-app-móvil-y-copias-de-seguridad-e2-f3-s2-f13" id="toc-z6-app-móvil-y-copias-de-seguridad-e2-f3-s2-f13" class="nav-link" data-scroll-target="#z6-app-móvil-y-copias-de-seguridad-e2-f3-s2-f13">Z6 · App móvil y copias de seguridad (E2, F3, S2, F13)</a></li>
+  <li><a href="#puntos-que-conviene-destacar-1" id="toc-puntos-que-conviene-destacar-1" class="nav-link" data-scroll-target="#puntos-que-conviene-destacar-1">Puntos que conviene destacar</a></li>
+  </ul></li>
+  <li><a href="#b.6-notas-para-tu-primer-año" id="toc-b.6-notas-para-tu-primer-año" class="nav-link" data-scroll-target="#b.6-notas-para-tu-primer-año">B.6 Notas para tu primer año</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">🧪 Laboratorios</li><li class="breadcrumb-item"><a href="../../laboratorios/ud3/lab1.html">UD3</a></li><li class="breadcrumb-item"><a href="../../laboratorios/ud3/lab3.html">UD3 · Lab 3 · DFD y STRIDE</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">UD3 · Lab 3 · DFD y STRIDE</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong> (Trabajo por parejas)</strong></p>
+<section id="laboratorio-dfd-y-stride" class="level1">
+<h1>🔬 Laboratorio: DFD y STRIDE</h1>
+<section id="el-dfd-de-tiendalocal" class="level2">
+<h2 class="anchored" data-anchor-id="el-dfd-de-tiendalocal">El DFD de TiendaLocal</h2>
+<p>Debemos dibujar el DFD de TiendaLocal, marcáis las fronteras de confianza y localizáis todos los puntos de entrada.</p>
+<section id="cómo-funciona-tiendalocal-descripción-para-dibujar" class="level3">
+<h3 class="anchored" data-anchor-id="cómo-funciona-tiendalocal-descripción-para-dibujar">Cómo funciona TiendaLocal (descripción para dibujar)</h3>
+<ol type="1">
+<li>Los <strong>clientes</strong> acceden a la <strong>web pública</strong> desde su navegador para ver el catálogo, registrarse, iniciar sesión y comprar.</li>
+<li>La web no guarda datos: pide todo a la <strong>API REST</strong>, que está en el mismo servidor.</li>
+<li>La <strong>app móvil</strong> de los clientes habla <strong>directamente con la API REST</strong>, enviando un token de sesión.</li>
+<li>La API lee y escribe en la <strong>base de datos</strong> (clientes, pedidos, productos).</li>
+<li>Para cobrar, la API envía una solicitud de pago a la <strong>pasarela de pago</strong>. Cuando el pago se completa, la pasarela <strong>avisa a la API</strong> mediante una llamada automática (<em>webhook</em>).</li>
+<li>Tras cada pedido, la API envía un correo de confirmación a través del <strong>servicio de correo</strong> externo.</li>
+<li>El <strong>personal</strong> de TiendaLocal gestiona pedidos y productos desde un <strong>panel de administración</strong> accesible desde internet en una ruta de la misma web. El panel usa la API con operaciones privilegiadas.</li>
+<li>El <strong>chatbot</strong> está integrado en la web. Recibe los mensajes del cliente, los envía junto con contexto al <strong>proveedor del LLM</strong> y, cuando hace falta, consulta el estado de un pedido a través de la API.</li>
+<li>Cada noche, la base de datos se copia a un <strong>almacenamiento externo</strong> de copias de seguridad.</li>
+</ol>
+</section>
+<section id="entregables" class="level3">
+<h3 class="anchored" data-anchor-id="entregables">Entregables</h3>
+<ol type="1">
+<li><strong>DFD</strong> con al menos: 4 entidades externas, 4 procesos, 2 almacenes y 10 flujos, todos <strong>numerados y etiquetados</strong>.</li>
+<li><strong>Fronteras de confianza</strong> dibujadas y numeradas (TB1, TB2…), con una frase que explique qué separa cada una.</li>
+<li><strong>Puntos de entrada</strong> marcados y listados (EP1, EP2…), indicando el flujo y el tipo de vector de la sesión 3.</li>
+<li><strong>Una pregunta</strong>: <em>“¿Podríamos reducir la superficie de ataque quitando o restringiendo algún punto de entrada? ¿Cuál?”</em></li>
+</ol>
+</section>
+<section id="plantillas" class="level3">
+<h3 class="anchored" data-anchor-id="plantillas">Plantillas</h3>
+<p><strong>Frontera de confianza</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Separa…</th>
+<th>Flujos que la cruzan</th>
+<th>¿Qué habría que verificar al cruzarla?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TB1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>TB2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>TB3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Puntos de entrada</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Punto de entrada</th>
+<th>Flujo</th>
+<th>Tipo de vector</th>
+<th>¿Quién lo usa?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EP1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>EP2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas de oro:</strong></p>
+<ul>
+<li>El DFD representa <strong>datos en movimiento</strong>, no la estructura del servidor. No dibujéis cables ni máquinas.</li>
+<li><strong>Incluid a los terceros</strong>: forman parte del sistema aunque no los controlemos.</li>
+<li>No olvidéis lo que <strong>no sale en el diagrama pero sí es una puerta</strong>: las personas, el repositorio, el acceso al servidor.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="taller-registro-de-amenazas-de-tiendalocal" class="level2">
+<h2 class="anchored" data-anchor-id="taller-registro-de-amenazas-de-tiendalocal">Taller: registro de amenazas de TiendaLocal</h2>
+<p>Cada grupo debe analizar <strong>una zona del DFD</strong> con STRIDE y elabora su parte del <strong>registro de amenazas</strong>. Después, se junta el trabajo de todos.</p>
+<section id="zonas" class="level3">
+<h3 class="anchored" data-anchor-id="zonas">Zonas</h3>
+<p>(Esto es un ejemplo, tendréis que establecer vuestros elementos del DFD)</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Zona</th>
+<th>Tema</th>
+<th>Elementos del DFD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Z1</strong></td>
+<td>Web y login</td>
+<td>E1, P1, F1, F2</td>
+</tr>
+<tr class="even">
+<td><strong>Z2</strong></td>
+<td>API y base de datos</td>
+<td>P2, S1, F2, F4</td>
+</tr>
+<tr class="odd">
+<td><strong>Z3</strong></td>
+<td>Pagos y terceros</td>
+<td>E4, E5, F5, F6, F7, y la frontera TB3</td>
+</tr>
+<tr class="even">
+<td><strong>Z4</strong></td>
+<td>Panel de administración</td>
+<td>E3, P3, F8, F9</td>
+</tr>
+<tr class="odd">
+<td><strong>Z5</strong></td>
+<td>Chatbot</td>
+<td>P4, E6, F10, F11, F12</td>
+</tr>
+<tr class="even">
+<td><strong>Z6</strong></td>
+<td>App móvil y copias de seguridad</td>
+<td>E2, F3, S2, F13</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="qué-hay-que-hacer" class="level3">
+<h3 class="anchored" data-anchor-id="qué-hay-que-hacer">Qué hay que hacer</h3>
+<ol type="1">
+<li>Recorred <strong>todos los elementos de vuestra zona</strong> aplicando STRIDE según la tabla.</li>
+<li>Redactad <strong>al menos 10 amenazas</strong>, con <strong>al menos 4 categorías STRIDE distintas</strong>.</li>
+<li>Cada amenaza se escribe con el <strong>formato visto en clase</strong>, enlazada con un <strong>elemento del DFD</strong>, un <strong>activo</strong> y una <strong>propiedad</strong>.</li>
+<li>Añadid una <strong>idea inicial de mitigación</strong> a cada una.</li>
+<li>Marcad las <strong>3 amenazas que consideréis más graves</strong>.</li>
+<li>Pasad vuestras filas al <strong>registro compartido</strong> de la clase.</li>
+</ol>
+</section>
+<section id="plantilla" class="level3">
+<h3 class="anchored" data-anchor-id="plantilla">Plantilla</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elemento del DFD</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y propiedad</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>T02</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reglas de oro:</strong></p>
+<ul>
+<li><strong>Calidad antes que cantidad.</strong> Diez amenazas concretas valen más que treinta vagas.</li>
+<li><strong>No todo es un ataque externo.</strong> Incluid errores, abusos de personas con acceso y fallos de terceros.</li>
+<li><strong>No os quedéis en lo evidente.</strong> Preguntaos qué categorías habéis usado menos (¿repudio?, ¿elevación de privilegios?).</li>
+<li><strong>Cada amenaza debe poder explicarse en una frase</strong> a alguien que no conozca el sistema.</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="parte-b-guía-docente-dfd-solo-perfil-docente" class="level1">
+<h1>PARTE B · Guía docente DFD (solo perfil <code>docente</code>)</h1>
+<section id="b.3-dificultades-previsibles" class="level2">
+<h2 class="anchored" data-anchor-id="b.3-dificultades-previsibles">B.3 Dificultades previsibles</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dibujan la infraestructura, no los datos</td>
+<td>Pregunta: <em>“¿Qué dato viaja por esa línea?”</em> Si no hay, no es un flujo</td>
+</tr>
+<tr class="even">
+<td>Confunden proceso con almacén</td>
+<td>Criterio: <em>¿ejecuta código?</em> → proceso; <em>¿solo guarda?</em> → almacén</td>
+</tr>
+<tr class="odd">
+<td>Olvidan los terceros</td>
+<td>Pídeles que relean la descripción buscando “externo”</td>
+</tr>
+<tr class="even">
+<td>Dibujan todo conectado con todo</td>
+<td>Recuérdales: solo hay flujo si hay un dato que viaja</td>
+</tr>
+<tr class="odd">
+<td>No ponen fronteras o ponen demasiadas</td>
+<td>Máximo 3-4 en este ejercicio. Cada una debe cambiar el nivel de confianza</td>
+</tr>
+<tr class="even">
+<td>Confunden superficie con vector</td>
+<td>Vector = un camino; superficie = el conjunto</td>
+</tr>
+<tr class="odd">
+<td>DFD demasiado detallado</td>
+<td>Que agrupen componentes de bajo nivel en un solo proceso</td>
+</tr>
+<tr class="even">
+<td>DFD demasiado pobre</td>
+<td>Exige al menos 10 flujos etiquetados</td>
+</tr>
+<tr class="odd">
+<td>Un grupo se bloquea</td>
+<td>Usa las pistas de B.2.4</td>
+</tr>
+<tr class="even">
+<td>Vas mal de tiempo</td>
+<td>Facilita la tabla de flujos (Plan B) y recorta el debate final a una sola pregunta</td>
+</tr>
+<tr class="odd">
+<td>Te sobra tiempo</td>
+<td>Reto del desarrollador y la cadena de suministro</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b.5-solución-orientativa" class="level2">
+<h2 class="anchored" data-anchor-id="b.5-solución-orientativa">B.5 Solución orientativa</h2>
+<section id="b.5.1-ficha-de-características-de-tiendalocal" class="level3">
+<h3 class="anchored" data-anchor-id="b.5.1-ficha-de-características-de-tiendalocal">B.5.1 Ficha de características de TiendaLocal</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Característica</th>
+<th>TiendaLocal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tipo de aplicación</strong></td>
+<td>Híbrida: web pública, app móvil, API REST, panel de administración y chatbot con LLM</td>
+</tr>
+<tr class="even">
+<td><strong>Exposición</strong></td>
+<td>Internet pública, 24/7. El panel de administración también está expuesto</td>
+</tr>
+<tr class="odd">
+<td><strong>Datos que trata</strong></td>
+<td>Datos personales de clientes (RGPD), pedidos, contraseñas (hash), conversaciones del chatbot. No almacena datos de tarjeta</td>
+</tr>
+<tr class="even">
+<td><strong>Usuarios y roles</strong></td>
+<td>Anónimos, clientes registrados, personal (administración), desarrollador, sistemas externos (pasarela)</td>
+</tr>
+<tr class="odd">
+<td><strong>Tecnología y dependencias</strong></td>
+<td>Contenedores Docker, librerías de terceros en web, API y app móvil</td>
+</tr>
+<tr class="even">
+<td><strong>Terceros e integraciones</strong></td>
+<td>Pasarela de pago, servicio de correo, proveedor del LLM, GitHub, hosting en la nube, almacenamiento de copias</td>
+</tr>
+<tr class="odd">
+<td><strong>Entorno de despliegue</strong></td>
+<td>Un único servidor en la nube: <strong>punto único de fallo</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Equipo y ciclo de vida</strong></td>
+<td>Cuatro personas y un desarrollador freelance, sin equipo de seguridad dedicado</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b.5.2-elementos-y-flujos-del-dfd" class="level3">
+<h3 class="anchored" data-anchor-id="b.5.2-elementos-y-flujos-del-dfd">B.5.2 Elementos y flujos del DFD</h3>
+<p><strong>Entidades externas:</strong> E1 Cliente (navegador) · E2 Cliente (app móvil) · E3 Personal de TiendaLocal · E4 Pasarela de pago · E5 Servicio de correo · E6 Proveedor del LLM</p>
+<p><strong>Procesos:</strong> P1 Web pública · P2 API REST · P3 Panel de administración · P4 Chatbot</p>
+<p><strong>Almacenes:</strong> S1 Base de datos · S2 Copias de seguridad (externo)</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Flujo</th>
+<th>Origen → Destino</th>
+<th>Datos que transporta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>E1 → P1</td>
+<td>Navegación, registro, login, carrito</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>P1 → P2</td>
+<td>Peticiones JSON con sesión</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>E2 → P2</td>
+<td>Peticiones autenticadas con token</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td>P2 ↔︎ S1</td>
+<td>Consultas y escrituras (clientes, pedidos, productos)</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td>P2 → E4</td>
+<td>Solicitud de pago (importe, referencia)</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td>E4 → P2</td>
+<td>Confirmación de pago (<em>webhook</em>)</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td>P2 → E5</td>
+<td>Correo de confirmación (datos del pedido)</td>
+</tr>
+<tr class="even">
+<td>F8</td>
+<td>E3 → P3</td>
+<td>Credenciales y acciones de gestión</td>
+</tr>
+<tr class="odd">
+<td>F9</td>
+<td>P3 → P2</td>
+<td>Operaciones privilegiadas</td>
+</tr>
+<tr class="even">
+<td>F10</td>
+<td>E1 → P4</td>
+<td>Mensajes del cliente (texto libre)</td>
+</tr>
+<tr class="odd">
+<td>F11</td>
+<td>P4 → E6</td>
+<td>Mensaje y contexto enviado al modelo</td>
+</tr>
+<tr class="even">
+<td>F12</td>
+<td>P4 → P2</td>
+<td>Consulta del estado de un pedido</td>
+</tr>
+<tr class="odd">
+<td>F13</td>
+<td>S1 → S2</td>
+<td>Copia diaria (a través de un proceso de copia)</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p><em>Nota:</em> F13 va de un almacén a otro. Si quieres ser estricto con la regla de A.5, puedes añadir un proceso <strong>P5 Copia de seguridad</strong> entre ambos. Es un buen punto para hacer notar la regla a quien la haya olvidado.</p>
+</blockquote>
+</section>
+<section id="b.5.3-diagrama-mermaid" class="level3">
+<h3 class="anchored" data-anchor-id="b.5.3-diagrama-mermaid">B.5.3 Diagrama (Mermaid)</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  subgraph NC["Zona no confiable: internet y dispositivos"]
+    E1["E1 Cliente (navegador)"]
+    E2["E2 Cliente (app móvil)"]
+    E3["E3 Personal de TiendaLocal"]
+  end
+  subgraph SRV["Infraestructura TiendaLocal (servidor en la nube)"]
+    P1(["P1 Web pública"])
+    P2(["P2 API REST"])
+    P3(["P3 Panel de administración"])
+    P4(["P4 Chatbot"])
+    subgraph DAT["Zona de datos"]
+      S1[("S1 Base de datos")]
+    end
+  end
+  subgraph TER["Terceros"]
+    E4["E4 Pasarela de pago"]
+    E5["E5 Servicio de correo"]
+    E6["E6 Proveedor del LLM"]
+    S2[("S2 Copias de seguridad")]
+  end
+  E1 --&gt;|"F1 navegación, login, carrito"| P1
+  P1 --&gt;|"F2 peticiones JSON y sesión"| P2
+  E2 --&gt;|"F3 peticiones con token"| P2
+  P2 &lt;--&gt;|"F4 consultas y escrituras"| S1
+  P2 --&gt;|"F5 solicitud de pago"| E4
+  E4 --&gt;|"F6 confirmación (webhook)"| P2
+  P2 --&gt;|"F7 correos de pedido"| E5
+  E3 --&gt;|"F8 credenciales y gestión"| P3
+  P3 --&gt;|"F9 operaciones privilegiadas"| P2
+  E1 --&gt;|"F10 mensajes de chat"| P4
+  P4 --&gt;|"F11 mensaje y contexto"| E6
+  P4 --&gt;|"F12 consulta de pedido"| P2
+  S1 --&gt;|"F13 copia diaria"| S2
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="b.5.4-fronteras-de-confianza" class="level3">
+<h3 class="anchored" data-anchor-id="b.5.4-fronteras-de-confianza">B.5.4 Fronteras de confianza</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Separa…</th>
+<th>Flujos que la cruzan</th>
+<th>Qué habría que verificar al cruzarla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>TB1</strong></td>
+<td>Internet y dispositivos de usuarios ↔︎ infraestructura de TiendaLocal</td>
+<td>F1, F3, F8, F10</td>
+<td>Autenticación, autorización, validación de entradas, límite de intentos</td>
+</tr>
+<tr class="even">
+<td><strong>TB2</strong></td>
+<td>Aplicación ↔︎ zona de datos</td>
+<td>F4</td>
+<td>Consultas parametrizadas, permisos mínimos de la cuenta de base de datos</td>
+</tr>
+<tr class="odd">
+<td><strong>TB3</strong></td>
+<td>TiendaLocal ↔︎ terceros</td>
+<td>F5, F6, F7, F11, F13</td>
+<td>Autenticidad del webhook, cifrado en tránsito, qué datos se envían (minimización)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b.5.5-puntos-de-entrada" class="level3">
+<h3 class="anchored" data-anchor-id="b.5.5-puntos-de-entrada">B.5.5 Puntos de entrada</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Punto de entrada</th>
+<th>Flujo</th>
+<th>Tipo de vector</th>
+<th>¿Quién lo usa?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EP1</strong></td>
+<td>Formularios de la web (login, registro, búsqueda, carrito)</td>
+<td>F1</td>
+<td>Formularios y campos de entrada</td>
+<td>Anónimos y clientes</td>
+</tr>
+<tr class="even">
+<td><strong>EP2</strong></td>
+<td>API REST (todos los endpoints)</td>
+<td>F2, F3</td>
+<td>API expuesta</td>
+<td>Web, app móvil y cualquiera que la llame directamente</td>
+</tr>
+<tr class="odd">
+<td><strong>EP3</strong></td>
+<td><em>Webhook</em> de la pasarela de pago</td>
+<td>F6</td>
+<td>Entrada desde un tercero</td>
+<td>Pasarela (debe verificarse su autenticidad)</td>
+</tr>
+<tr class="even">
+<td><strong>EP4</strong></td>
+<td>Panel de administración accesible desde internet</td>
+<td>F8, F9</td>
+<td>Credenciales robadas, <em>phishing</em>, fuerza bruta</td>
+<td>Personal</td>
+</tr>
+<tr class="odd">
+<td><strong>EP5</strong></td>
+<td>Chat del asistente</td>
+<td>F10</td>
+<td>Interfaz de lenguaje natural (<em>prompt injection</em>)</td>
+<td>Cualquier visitante</td>
+</tr>
+<tr class="even">
+<td><strong>EP6</strong></td>
+<td>App móvil (binario y tráfico)</td>
+<td>F3</td>
+<td>Análisis del binario en el dispositivo del atacante; tráfico interceptable</td>
+<td>Clientes</td>
+</tr>
+<tr class="odd">
+<td><strong>EP7</strong></td>
+<td>Acceso administrativo al servidor</td>
+<td>—</td>
+<td>Credenciales o claves robadas</td>
+<td>Desarrollador</td>
+</tr>
+<tr class="even">
+<td><strong>EP8</strong></td>
+<td>Repositorio, dependencias y despliegue</td>
+<td>—</td>
+<td>Cadena de suministro; secretos en el repositorio</td>
+<td>Desarrollador</td>
+</tr>
+<tr class="odd">
+<td><strong>EP9</strong></td>
+<td>Cuentas y correo del personal</td>
+<td>—</td>
+<td>Ingeniería social</td>
+<td>Personal</td>
+</tr>
+<tr class="even">
+<td><strong>EP10</strong></td>
+<td>Acceso al almacenamiento de copias</td>
+<td>F13</td>
+<td>Credenciales del servicio externo</td>
+<td>Proceso de copia</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="puntos-que-conviene-destacar" class="level3">
+<h3 class="anchored">Puntos que conviene destacar</h3>
+<ol type="1">
+<li><strong>EP1 a EP6</strong> aparecen en el DFD. <strong>EP7 a EP9 no</strong>: son superficie humana y de cadena de suministro. Es la mejor ocasión para decir que el DFD es una herramienta, no la superficie completa.</li>
+<li><strong>El panel de administración (EP4) es un buen candidato a reducir superficie</strong>: restringirlo por IP o VPN y exigir verificación en dos pasos.</li>
+<li><strong>El webhook (EP3) es una entrada que se suele olvidar</strong> porque viene de un tercero “de confianza”. Todo lo que cruza TB3 hacia dentro debe verificarse.</li>
+<li><strong>El chatbot (EP5)</strong> introduce una superficie nueva (el lenguaje natural) y además envía datos a un tercero. Enlaza con la UD4 y la Fase 11.</li>
+<li><h2 id="el-servidor-único-ficha-de-características-concentra-la-superficie-si-cae-cae-todo.-conecta-con-la-disponibilidad-de-la-sesión-2." class="anchored" data-anchor-id="puntos-que-conviene-destacar"><strong>El servidor único</strong> (ficha de características) concentra la superficie: si cae, cae todo. Conecta con la disponibilidad de la sesión 2.</h2></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="parte-b-guía-docente-stride-solo-perfil-docente" class="level1">
+<h1>PARTE B · Guía docente STRIDE (solo perfil <code>docente</code>)</h1>
+<section id="b.0-ficha-de-la-sesión" class="level2">
+<h2 class="anchored" data-anchor-id="b.0-ficha-de-la-sesión">B.0 Ficha de la sesión</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Unidad</strong></td>
+<td>UD3 · ¿Qué tenemos que proteger?</td>
+</tr>
+<tr class="even">
+<td><strong>Sesión</strong></td>
+<td>5 de 7 (<strong>120 min</strong>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Tema</strong></td>
+<td>Modelado de amenazas con STRIDE sobre el DFD</td>
+</tr>
+<tr class="even">
+<td><strong>Formato</strong></td>
+<td>Dinámica inicial + exposición con ejemplo trabajado + taller en grupos por zonas</td>
+</tr>
+<tr class="odd">
+<td><strong>Producto</strong></td>
+<td>Registro de amenazas de TiendaLocal (≥ 10 por grupo)</td>
+</tr>
+<tr class="even">
+<td><strong>Se reutiliza en</strong></td>
+<td>Sesión 6 (valoración y priorización), UD4 (requisitos), UD12 (Fase 2)</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Es la sesión clave de la unidad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si tienes que recortar tiempo de alguna sesión, que no sea de ésta. Es el núcleo del entregable y el contenido que más reaparecerá en el resto del curso.</p>
+</div>
+</div>
+<section id="objetivos-de-aprendizaje" class="level3">
+<h3 class="anchored" data-anchor-id="objetivos-de-aprendizaje">Objetivos de aprendizaje</h3>
+<p>Al terminar la sesión, el alumnado será capaz de:</p>
+<ol type="1">
+<li>Explicar qué es el <strong>modelado de amenazas</strong> y sus cuatro preguntas.</li>
+<li>Definir las seis categorías de <strong>STRIDE</strong> y relacionarlas con las propiedades de seguridad.</li>
+<li>Aplicar <strong>STRIDE por elemento</strong> sobre un DFD.</li>
+<li><strong>Redactar amenazas concretas</strong> y enlazadas con elementos del DFD y con activos.</li>
+<li>Proponer una <strong>idea inicial de mitigación</strong> para cada una.</li>
+</ol>
+</section>
+<section id="conocimientos-previos" class="level3">
+<h3 class="anchored" data-anchor-id="conocimientos-previos">Conocimientos previos</h3>
+<p>DFD numerado de la sesión 4 (cada grupo debe tenerlo), inventario con CIA y vocabulario del riesgo.</p>
+</section>
+<section id="materiales" class="level3">
+<h3 class="anchored" data-anchor-id="materiales">Materiales</h3>
+<ul>
+<li>La Parte A proyectada o impresa (sobre todo las tablas A.3, A.4 y A.5).</li>
+<li>DFD de cada grupo; <strong>copia del DFD de la solución (sesión 4, B.5)</strong> por si algún grupo no lo tiene.</li>
+<li>Plantilla del registro de amenazas en hoja de cálculo o documento compartido, con una pestaña o bloque por zona.</li>
+<li>Solucionario (B.5) solo para ti hasta el final.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="b.1-cronograma" class="level2">
+<h2 class="anchored" data-anchor-id="b.1-cronograma">B.1 Cronograma</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Minutos</th>
+<th>Bloque</th>
+<th>Qué se hace</th>
+<th>Modalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0-10</td>
+<td>Repaso y gancho</td>
+<td>Comprobar que todos tienen el DFD; recordar el recorrido de la unidad</td>
+<td>Docente</td>
+</tr>
+<tr class="even">
+<td>10-25</td>
+<td>Activación</td>
+<td>“¿Qué puede salir mal en el login?” sin método, y luego con método</td>
+<td>Participativa</td>
+</tr>
+<tr class="odd">
+<td>25-55</td>
+<td>Teoría</td>
+<td>Cuatro preguntas, STRIDE, STRIDE por elemento, redacción, ejemplo trabajado</td>
+<td>Docente + preguntas</td>
+</tr>
+<tr class="even">
+<td>55-60</td>
+<td>Pausa</td>
+<td>Descanso breve</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>60-100</td>
+<td>Taller</td>
+<td>Análisis STRIDE por zonas en grupos</td>
+<td>Grupos</td>
+</tr>
+<tr class="even">
+<td>100-115</td>
+<td>Puesta en común</td>
+<td>Cada grupo presenta lo más relevante</td>
+<td>Plenaria</td>
+</tr>
+<tr class="odd">
+<td>115-120</td>
+<td>Cierre</td>
+<td>Resumen y avance de la sesión 6</td>
+<td>Docente</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="b.2-desarrollo-detallado" class="level2">
+<h2 class="anchored" data-anchor-id="b.2-desarrollo-detallado">B.2 Desarrollo detallado</h2>
+<section id="b.2.1-repaso-y-gancho-0-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.1-repaso-y-gancho-0-10-min">B.2.1 Repaso y gancho (0-10 min)</h3>
+<p><strong>Comprobación (3 min).</strong> Antes de empezar, recorre los grupos y verifica que <strong>todos tienen el DFD numerado</strong>. Si alguno no lo tiene, entrega la versión de la solución y que lo use.</p>
+<p><strong>Repaso (3 min), preguntas orales:</strong></p>
+<ol type="1">
+<li><em>“¿Qué es una frontera de confianza? ¿Qué hay que hacer cuando algo la cruza?”</em></li>
+<li><em>“¿Cuál era el punto de entrada de TiendaLocal que más os preocupaba?”</em></li>
+</ol>
+<p><strong>Gancho (4 min).</strong> Muestra el cuadro de A.1 y cuenta el hilo de la unidad: <em>“Sabemos qué protegemos, de qué manera se puede dañar, cómo se llaman las piezas del riesgo y tenemos un mapa. Hoy usamos el mapa para encontrar sistemáticamente lo que puede salir mal. Y al final de la sesión habréis construido el documento más importante de la unidad.”</em></p>
+</section>
+<section id="b.2.2-activación-qué-puede-salir-mal-en-el-login-10-25-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.2-activación-qué-puede-salir-mal-en-el-login-10-25-min">B.2.2 Activación: ¿qué puede salir mal en el login? (10-25 min)</h3>
+<p><strong>Objetivo:</strong> que sientan la <strong>necesidad</strong> del método antes de presentarlo.</p>
+<p><strong>Mecánica:</strong></p>
+<ol type="1">
+<li><strong>Sin método (5 min).</strong> Proyecta solo el flujo <strong>F1</strong> (E1 → P1: credenciales) y pregunta: <em>“¿Qué puede salir mal aquí?”</em> Cada grupo anota todo lo que se les ocurra en un papel. No les des pistas.</li>
+<li><strong>Puesta en común rápida (4 min).</strong> Escribe en la pizarra las ideas que vayan saliendo, sin ordenar.</li>
+<li><strong>Con método (5 min).</strong> Dibuja seis columnas (S, T, R, I, D, E) y pide que ubiquen cada idea. Observa qué columnas quedan <strong>vacías o casi vacías</strong>.</li>
+<li><strong>Reflexión (1 min).</strong> <em>“¿Qué columnas han quedado flojas? Eso es lo que nos pasa cuando improvisamos: nos quedamos con lo evidente. Un método nos obliga a mirar donde no habríamos mirado.”</em></li>
+</ol>
+<p><strong>Respuestas probables, y cómo encajan:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea del alumnado</th>
+<th>Categoría</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Que prueben contraseñas hasta acertar”</td>
+<td><strong>S</strong></td>
+</tr>
+<tr class="even">
+<td>“Que cambien datos en la petición o inyecten código”</td>
+<td><strong>T</strong></td>
+</tr>
+<tr class="odd">
+<td>“Que alguien robe las contraseñas al escribirlas o por el camino”</td>
+<td><strong>I</strong></td>
+</tr>
+<tr class="even">
+<td>“Que se caiga el login”</td>
+<td><strong>D</strong></td>
+</tr>
+<tr class="odd">
+<td>“Que alguien entre y haga cosas que no debe”</td>
+<td><strong>E</strong></td>
+</tr>
+<tr class="even">
+<td><em>(casi nunca sale)</em> “Que alguien acceda y luego niegue que fue él / no haya registro”</td>
+<td><strong>R</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La columna <strong>R</strong> suele quedarse vacía. Ese es el gancho para la teoría.</p>
+</section>
+<section id="b.2.3-teoría-25-55-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.3-teoría-25-55-min">B.2.3 Teoría (25-55 min)</h3>
+<p>Sigue la Parte A. Guion por tramos:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Min</th>
+<th>Tramo</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>25-30</td>
+<td>A.2 Modelado de amenazas</td>
+<td>Explica las cuatro preguntas y recuerda en cuál estamos. Insiste en “cuanto antes, mejor” y en que <strong>se repite</strong>.</td>
+</tr>
+<tr class="even">
+<td>30-42</td>
+<td>A.3 STRIDE</td>
+<td>Recorre las seis letras. Para cada una: pregunta clave + ejemplo + control típico. Relaciona con CIA. Haz la <strong>comprobación rápida</strong> (abajo) al final.</td>
+</tr>
+<tr class="odd">
+<td>42-46</td>
+<td>A.4 STRIDE por elemento</td>
+<td>Explica la tabla y por qué no se aplican todas las letras a todo. Recomienda empezar por lo que cruza fronteras.</td>
+</tr>
+<tr class="even">
+<td>46-50</td>
+<td>A.5 Redacción</td>
+<td>Proyecta los ejemplos mal/bien. <strong>Haz que ellos corrijan una amenaza vaga</strong> (“el servidor se cae”).</td>
+</tr>
+<tr class="odd">
+<td>50-55</td>
+<td>Ejemplo trabajado</td>
+<td>Resuelve <strong>F6</strong> completo en la pizarra (abajo).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comprobación rápida (2 min).</strong> Lee cada frase y pide que levanten la letra (en voz alta o con papel):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Frase</th>
+<th>Respuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>“Alguien inicia sesión con la cuenta de otra persona”</td>
+<td><strong>S</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>“Cambian el importe en una petición”</td>
+<td><strong>T</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>“Un empleado borra un registro y niega haberlo hecho”</td>
+<td><strong>R</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>“Un mensaje de error muestra la consulta SQL”</td>
+<td><strong>I</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>“La API se satura con millones de peticiones”</td>
+<td><strong>D</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>“Un cliente consigue entrar al panel de administración”</td>
+<td><strong>E</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ejemplo trabajado para la pizarra: F6 (webhook de la pasarela → API).</strong></p>
+<p>Pregunta: <em>“Este flujo cruza TB3 hacia dentro. ¿Qué puede salir mal?”</em> Con la tabla A.4 (flujo: T, I, D; el receptor, P2, es un proceso: S, T, R, I, D, E):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>STRIDE</th>
+<th>Amenaza (formato A.5)</th>
+<th>Activo y prop.</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S</strong></td>
+<td>Un atacante puede enviar llamadas falsas al endpoint del <em>webhook</em> de <strong>P2</strong>, aprovechando que no se verifica el origen, lo que marca pedidos como pagados sin cobrarlos</td>
+<td>A11 (I)</td>
+<td>Verificar firma o origen del mensaje; confirmar con la pasarela</td>
+</tr>
+<tr class="even">
+<td><strong>T</strong></td>
+<td>Un atacante puede alterar el importe o el estado en el mensaje de <strong>F6</strong>, porque no está firmado, lo que falsea el pago registrado</td>
+<td>A02 (I)</td>
+<td>Firma del mensaje; comparar con el pedido</td>
+</tr>
+<tr class="odd">
+<td><strong>R</strong></td>
+<td>La pasarela o un atacante puede negar haber enviado una confirmación, porque <strong>P2</strong> no registra los <em>webhooks</em> recibidos</td>
+<td>A02 (trazabilidad)</td>
+<td>Registro de cada <em>webhook</em> con fecha y contenido</td>
+</tr>
+<tr class="even">
+<td><strong>I</strong></td>
+<td>Los <em>webhooks</em> con datos de pedidos pueden quedar en registros accesibles a quien no debería</td>
+<td>A01 (C)</td>
+<td>Minimizar y proteger los logs</td>
+</tr>
+<tr class="odd">
+<td><strong>D</strong></td>
+<td>Un atacante puede inundar el <em>endpoint</em> del <em>webhook</em>, impidiendo procesar confirmaciones legítimas</td>
+<td>A11 (D)</td>
+<td>Límite de peticiones y cola de procesamiento</td>
+</tr>
+<tr class="even">
+<td><strong>E</strong></td>
+<td>El <em>endpoint</em> del <em>webhook</em> tiene permiso para cambiar el estado de pedidos sin ninguna otra comprobación</td>
+<td>A02 (I)</td>
+<td>Permisos mínimos para ese <em>endpoint</em></td>
+</tr>
+</tbody>
+</table>
+<p>Con este ejemplo ven <strong>cuánto sale de un solo flujo</strong>: seis amenazas.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Trampa frecuente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Alguien dirá <em>“pero esto ya lo hace la pasarela, es de confianza”</em>. Respuesta: la frontera TB3 se cruza en <strong>ambos sentidos</strong>. Que la pasarela sea fiable no significa que lo que llega a nuestro <em>endpoint</em> venga de ella. Esa es precisamente la amenaza <strong>S</strong>.</p>
+</div>
+</div>
+</section>
+<section id="b.2.4-pausa-55-60-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.4-pausa-55-60-min">B.2.4 Pausa (55-60 min)</h3>
+<p>Aprovecha para repartir las zonas (ver B.2.5) y dejar abierto el documento compartido.</p>
+</section>
+<section id="b.2.5-taller-60-100-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.5-taller-60-100-min">B.2.5 Taller (60-100 min)</h3>
+<p><strong>Organización:</strong> los mismos grupos, <strong>cada uno con una zona</strong> (tabla A.8).</p>
+<p><strong>Cómo repartir las zonas según el número de grupos:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupos</th>
+<th>Reparto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6</td>
+<td>Una zona por grupo</td>
+</tr>
+<tr class="even">
+<td>Menos de 6</td>
+<td>Agrupa zonas contiguas (por ejemplo Z1+Z2, Z3+Z4, Z5+Z6)</td>
+</tr>
+<tr class="odd">
+<td>Más de 6</td>
+<td><strong>Duplica zonas</strong>: dos grupos analizan la misma de forma independiente. Luego comparas coberturas, y es muy instructivo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consigna (léela en voz alta):</strong></p>
+<blockquote class="blockquote">
+<p>“Sois el equipo de seguridad y vais a repartiros el DFD. Cada grupo es responsable de una zona. Tenéis que encontrar al menos diez amenazas concretas, con al menos cuatro categorías STRIDE distintas, bien redactadas y ligadas a un elemento del DFD y a un activo. Tenéis 40 minutos, y al final pasamos todas las filas al registro común.”</p>
+</blockquote>
+<p><strong>Reparto de tiempo:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Minutos</th>
+<th>Qué hacen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>60-65</td>
+<td>Releer su zona, recordar activos afectados y repartir elementos entre los miembros</td>
+</tr>
+<tr class="even">
+<td>65-92</td>
+<td>Identificar y redactar amenazas</td>
+</tr>
+<tr class="odd">
+<td>92-97</td>
+<td>Revisar calidad, elegir las 3 más graves</td>
+</tr>
+<tr class="even">
+<td>97-100</td>
+<td>Pasar las filas al registro común</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Qué hacer mientras tanto:</strong></p>
+<p>Circula y pregunta, no des respuestas:</p>
+<ul>
+<li><em>“¿Qué letra de STRIDE estáis usando menos?”</em></li>
+<li><em>“Si fueras el atacante, ¿qué harías primero aquí?”</em></li>
+<li><em>“¿Quién es el actor? ¿Qué debilidad aprovecha?”</em> (si la redacción es vaga)</li>
+<li><em>“¿Qué activo se pierde y qué propiedad?”</em> (para anclarlo al inventario)</li>
+<li><em>“¿Qué pasa si la persona que lo usa no es malintencionada?”</em> (para ir más allá del atacante externo)</li>
+</ul>
+<p><strong>Pistas si se bloquean:</strong></p>
+<ol type="1">
+<li>Tomad <strong>un elemento</strong> y recorred <strong>las seis letras</strong> una a una, con la pregunta clave de A.3.</li>
+<li>Empezad por los <strong>flujos que cruzan fronteras</strong>.</li>
+<li>Mirad el <strong>punto de entrada</strong> de vuestra zona (sesión 4) y preguntad <em>“¿cómo lo abusaría un atacante?”</em></li>
+<li>Si hay bloqueo con una letra, saltadla y volved a ella al final.</li>
+</ol>
+<p><strong>Reto para grupos rápidos:</strong> relacionar dos amenazas de su zona en una <strong>cadena de ataque</strong> (por ejemplo, phishing del empleado → acceso al panel → modificación de precios).</p>
+</section>
+<section id="b.2.6-puesta-en-común-100-115-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.6-puesta-en-común-100-115-min">B.2.6 Puesta en común (100-115 min)</h3>
+<p><strong>Dinámica (12-15 min):</strong></p>
+<ol type="1">
+<li><strong>Cada grupo presenta 2 minutos:</strong> su zona, 2 o 3 amenazas más graves y por qué.</li>
+<li>Los demás grupos hacen <strong>una pregunta o añaden una amenaza</strong> que hayan echado en falta.</li>
+<li>Al final, proyecta el <strong>recuento de amenazas por letra STRIDE</strong> del registro común (si usas hoja de cálculo, un filtrado rápido basta). Pregunta: <em>“¿Cuál es la letra menos frecuente?”</em> Probablemente <strong>R</strong> o <strong>E</strong>.</li>
+<li>Cierra con: <em>“Lo que no se ve en el mapa de amenazas no se protege. Las letras que menos aparecen suelen ser los puntos ciegos del equipo.”</em></li>
+</ol>
+<p><strong>Mensajes clave:</strong></p>
+<ul>
+<li><strong>STRIDE no es una lista de ataques</strong>: es una lista de preguntas para no dejarte nada.</li>
+<li>La <strong>calidad de la redacción</strong> determina si la amenaza sirve más adelante para generar un requisito.</li>
+<li><strong>No todas las amenazas son de atacantes externos</strong>: también hay errores, abusos internos y fallos de terceros.</li>
+<li>Esto <strong>se repite</strong>: el modelo es un documento vivo.</li>
+</ul>
+</section>
+<section id="b.2.7-cierre-y-avance-115-120-min" class="level3">
+<h3 class="anchored" data-anchor-id="b.2.7-cierre-y-avance-115-120-min">B.2.7 Cierre y avance (115-120 min)</h3>
+<p><strong>Resumen en 3 frases:</strong></p>
+<ol type="1">
+<li>El modelado de amenazas se resume en cuatro preguntas; hoy hemos trabajado sobre todo la segunda: <strong>¿qué puede salir mal?</strong></li>
+<li><strong>STRIDE</strong> nos da seis categorías para buscar de forma sistemática.</li>
+<li>Una buena amenaza es <strong>concreta</strong> y está ligada a un <strong>elemento del DFD</strong> y a un <strong>activo</strong>.</li>
+</ol>
+<p><strong>Avance de la sesión 6:</strong></p>
+<blockquote class="blockquote">
+<p>“Ya tenemos una lista larga de amenazas. Pero no podemos arreglarlo todo. En la próxima sesión <strong>valoraremos</strong> cada una con impacto y probabilidad, la <strong>ordenaremos</strong>, decidiremos qué hacer con cada riesgo y escribiremos los primeros <strong>requisitos de seguridad</strong>.”</p>
+</blockquote>
+<p><strong>Tarea (para ti, no para ellos):</strong> consolida el <strong>registro común</strong>: unifica duplicados, corrige redacciones y asigna IDs únicos (T01, T02…). Súbelo antes de la sesión 6 con las columnas de <strong>impacto, probabilidad y riesgo</strong> vacías. Si no quieres consolidarlo tú, usa el de la solución (B.5) como base y añade las aportaciones de los grupos.</p>
+<hr>
+</section>
+</section>
+<section id="b.3-dificultades-previsibles-1" class="level2">
+<h2 class="anchored" data-anchor-id="b.3-dificultades-previsibles-1">B.3 Dificultades previsibles</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Redactan amenazas vagas (“hackeo”, “robo de datos”)</td>
+<td>Que apliquen el formato de A.5 y respondan: <em>¿quién? ¿qué hace? ¿dónde? ¿con qué consecuencia?</em></td>
+</tr>
+<tr class="even">
+<td>Solo identifican ataques externos</td>
+<td>Pregunta por errores, empleados y terceros</td>
+</tr>
+<tr class="odd">
+<td>Se obsesionan con la letra “correcta”</td>
+<td>Recuerda la nota de A.3: la clasificación no es única, lo importante es identificar la amenaza</td>
+</tr>
+<tr class="even">
+<td>Todas las amenazas son T o I</td>
+<td>Pídeles que busquen al menos una de R, otra de E y otra de D</td>
+</tr>
+<tr class="odd">
+<td>Confunden amenaza con vulnerabilidad</td>
+<td>La vulnerabilidad es la debilidad, y forma parte de la amenaza (“aprovechando que…”)</td>
+</tr>
+<tr class="even">
+<td>Escriben mitigaciones muy técnicas</td>
+<td>Basta una idea (“validar en el servidor”); no hace falta detalle</td>
+</tr>
+<tr class="odd">
+<td>Un grupo termina muy pronto</td>
+<td>Reto de la cadena de ataque, o pídele que revise la zona de otro grupo</td>
+</tr>
+<tr class="even">
+<td>Un grupo se bloquea</td>
+<td>Usa las pistas de B.2.5</td>
+</tr>
+<tr class="odd">
+<td>El registro compartido se desordena</td>
+<td>Una sola persona por grupo es la responsable de pasar las filas</td>
+</tr>
+<tr class="even">
+<td>Vas mal de tiempo</td>
+<td>Reduce la activación a 10 minutos y el mínimo de amenazas a 8</td>
+</tr>
+<tr class="odd">
+<td>Te sobra tiempo</td>
+<td>Cadenas de ataque, o que cada grupo revise las amenazas de otro</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="b.4-evaluación" class="level2">
+<h2 class="anchored" data-anchor-id="b.4-evaluación">B.4 Evaluación</h2>
+<p>El registro de amenazas es el <strong>entregable principal de la unidad</strong>. Rúbrica sencilla, aplicable a cada grupo:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterio</th>
+<th>Insuficiente</th>
+<th>Suficiente</th>
+<th>Excelente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Cobertura STRIDE</strong></td>
+<td>1-2 categorías</td>
+<td>4 categorías</td>
+<td>Las seis, con atención a R y E</td>
+</tr>
+<tr class="even">
+<td><strong>Calidad de redacción</strong></td>
+<td>Vagas, sin actor ni consecuencia</td>
+<td>Mayoría con el formato A.5</td>
+<td>Todas concretas, precisas y comprensibles</td>
+</tr>
+<tr class="odd">
+<td><strong>Trazabilidad</strong></td>
+<td>Sin enlazar</td>
+<td>Elemento del DFD o activo enlazado</td>
+<td>Elemento, activo y propiedad enlazados y coherentes</td>
+</tr>
+<tr class="even">
+<td><strong>Variedad de actores</strong></td>
+<td>Solo atacante externo</td>
+<td>Incluye alguna amenaza interna o no maliciosa</td>
+<td>Incluye terceros, errores y abuso de personas con acceso</td>
+</tr>
+<tr class="odd">
+<td><strong>Mitigaciones</strong></td>
+<td>Ausentes o irrelevantes</td>
+<td>Idea razonable por amenaza</td>
+<td>Ideas variadas, realistas y coherentes con la categoría</td>
+</tr>
+<tr class="even">
+<td><strong>Priorización provisional</strong></td>
+<td>No marcan</td>
+<td>Marcan 3</td>
+<td>Marcan 3 y las justifican</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="b.5-solucionario-orientativo" class="level2">
+<h2 class="anchored" data-anchor-id="b.5-solucionario-orientativo">B.5 Solucionario orientativo</h2>
+<p>Este registro <strong>no es el único posible</strong>. Úsalo como referencia y como base del registro consolidado para la sesión 6.</p>
+<p><em>Clave: <strong>A.. (C/I/D)</strong> = activo del inventario y propiedad afectada. La clasificación STRIDE es orientativa: varias amenazas podrían encajar en más de una letra.</em></p>
+<section id="z1-web-y-login-e1-p1-f1-f2" class="level3">
+<h3 class="anchored" data-anchor-id="z1-web-y-login-e1-p1-f1-f2">Z1 · Web y login (E1, P1, F1, F2)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elem.</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y prop.</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T01</td>
+<td>F1</td>
+<td><strong>S</strong></td>
+<td>Un atacante automatizado puede probar credenciales filtradas contra el login de <strong>P1</strong>, porque no hay límite de intentos ni segundo factor, lo que da acceso a cuentas de clientes</td>
+<td>A01 (C)</td>
+<td>Límite de intentos, MFA, detección de credenciales filtradas</td>
+</tr>
+<tr class="even">
+<td>T02</td>
+<td>F1</td>
+<td><strong>T</strong></td>
+<td>Un usuario malintencionado puede modificar el precio o el identificador en las peticiones del carrito, porque el servidor confía en lo que envía el navegador, lo que altera pedidos</td>
+<td>A02 (I)</td>
+<td>Validar y recalcular siempre en el servidor</td>
+</tr>
+<tr class="odd">
+<td>T03</td>
+<td>F1</td>
+<td><strong>I</strong></td>
+<td>Un atacante en una red wifi pública puede interceptar sesiones y datos si el tráfico no va cifrado, lo que expone datos de clientes</td>
+<td>A01 (C)</td>
+<td>HTTPS en todo el sitio, HSTS</td>
+</tr>
+<tr class="even">
+<td>T04</td>
+<td>P1</td>
+<td><strong>T</strong></td>
+<td>Un atacante puede introducir código en un campo que luego se muestra a otros usuarios (XSS), porque no se codifica la salida, lo que roba sesiones o altera la página</td>
+<td>A01 (C/I)</td>
+<td>Codificación de salida, política CSP</td>
+</tr>
+<tr class="odd">
+<td>T05</td>
+<td>P1</td>
+<td><strong>D</strong></td>
+<td>Un atacante puede saturar la web pública con tráfico masivo, lo que deja el negocio sin servicio</td>
+<td>A10 (D)</td>
+<td>CDN, <em>rate limiting</em>, WAF</td>
+</tr>
+<tr class="even">
+<td>T06</td>
+<td>P1</td>
+<td><strong>R</strong></td>
+<td>Un cliente puede negar haber cambiado su dirección de envío tras una devolución, porque no se registran los cambios de cuenta</td>
+<td>A02 (trazabilidad)</td>
+<td>Registro de auditoría de acciones de cuenta</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="z2-api-y-base-de-datos-p2-s1-f2-f4" class="level3">
+<h3 class="anchored" data-anchor-id="z2-api-y-base-de-datos-p2-s1-f2-f4">Z2 · API y base de datos (P2, S1, F2, F4)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elem.</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y prop.</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T07</td>
+<td>P2</td>
+<td><strong>E</strong></td>
+<td>Un cliente autenticado puede cambiar el identificador de pedido en una petición y ver pedidos de otros, porque la API no comprueba que el pedido sea suyo, lo que filtra datos ajenos (también <strong>I</strong>)</td>
+<td>A02, A01 (C)</td>
+<td>Autorización por objeto en el servidor</td>
+</tr>
+<tr class="even">
+<td>T08</td>
+<td>F4</td>
+<td><strong>T</strong></td>
+<td>Un atacante puede inyectar SQL a través de parámetros de búsqueda, porque las consultas se construyen concatenando texto, lo que extrae o modifica datos</td>
+<td>A01, A02 (C/I)</td>
+<td>Consultas parametrizadas</td>
+</tr>
+<tr class="odd">
+<td>T09</td>
+<td>P2</td>
+<td><strong>I</strong></td>
+<td>Un atacante puede provocar errores que muestran trazas y datos internos, lo que facilita ataques posteriores y filtra datos</td>
+<td>A05 (C)</td>
+<td>Mensajes de error genéricos; logs sin datos sensibles</td>
+</tr>
+<tr class="even">
+<td>T10</td>
+<td>P2</td>
+<td><strong>D</strong></td>
+<td>Un atacante puede enviar peticiones masivas o muy costosas a la API, porque no hay límites, lo que agota recursos</td>
+<td>A10 (D)</td>
+<td><em>Rate limiting</em>, paginación y límites de tamaño</td>
+</tr>
+<tr class="odd">
+<td>T11</td>
+<td>S1</td>
+<td><strong>I</strong></td>
+<td>Un atacante con acceso al servidor puede leer directamente la base de datos, porque la cuenta de la API tiene permisos excesivos y no hay cifrado en reposo, lo que expone todos los datos</td>
+<td>A01, A03 (C)</td>
+<td>Mínimo privilegio, red restringida, cifrado en reposo</td>
+</tr>
+<tr class="even">
+<td>T12</td>
+<td>S1</td>
+<td><strong>T</strong></td>
+<td>Si la cuenta de la API se compromete, puede borrar o alterar datos, porque tiene permisos de escritura totales</td>
+<td>A02 (I)</td>
+<td>Cuentas separadas con permisos mínimos</td>
+</tr>
+<tr class="odd">
+<td>T13</td>
+<td>P2</td>
+<td><strong>R</strong></td>
+<td>Un empleado puede negar haber cambiado el estado de un pedido, porque no se registra quién lo hizo</td>
+<td>A02 (trazabilidad)</td>
+<td>Registro de auditoría con usuario identificado</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="z3-pagos-y-terceros-e4-e5-f5-f6-f7-tb3" class="level3">
+<h3 class="anchored" data-anchor-id="z3-pagos-y-terceros-e4-e5-f5-f6-f7-tb3">Z3 · Pagos y terceros (E4, E5, F5, F6, F7, TB3)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elem.</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y prop.</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T14</td>
+<td>F6</td>
+<td><strong>S</strong></td>
+<td>Un atacante puede enviar <em>webhooks</em> falsos haciéndose pasar por la pasarela, porque no se verifica el origen, lo que marca pedidos como pagados</td>
+<td>A11 (I)</td>
+<td>Verificar firma/origen; confirmar con la pasarela</td>
+</tr>
+<tr class="even">
+<td>T15</td>
+<td>F6</td>
+<td><strong>T</strong></td>
+<td>Un atacante puede alterar el importe o el estado en el mensaje, porque no está firmado, lo que falsea el pago registrado</td>
+<td>A02 (I)</td>
+<td>Firma del mensaje; comparar con el pedido</td>
+</tr>
+<tr class="odd">
+<td>T16</td>
+<td>F5</td>
+<td><strong>I</strong></td>
+<td>La clave API de la pasarela puede quedar expuesta en código, logs o variables, lo que permite a un atacante operar con ella</td>
+<td>A15 (C)</td>
+<td>Gestión de secretos, rotación, permisos mínimos</td>
+</tr>
+<tr class="even">
+<td>T17</td>
+<td>F6</td>
+<td><strong>D</strong></td>
+<td>Un atacante puede inundar el <em>endpoint</em> del webhook, lo que impide procesar confirmaciones legítimas</td>
+<td>A11 (D)</td>
+<td>Límite de peticiones y cola</td>
+</tr>
+<tr class="odd">
+<td>T18</td>
+<td>F7</td>
+<td><strong>I</strong></td>
+<td>Los correos de confirmación pueden enviarse a un destinatario equivocado o con más datos de los necesarios, lo que filtra información de pedidos</td>
+<td>A01 (C)</td>
+<td>Minimizar el contenido, verificar destinatarios</td>
+</tr>
+<tr class="even">
+<td>T19</td>
+<td>E5</td>
+<td><strong>S</strong></td>
+<td>Un atacante puede suplantar el dominio de TiendaLocal para enviar correos de <em>phishing</em>, porque no hay protección del dominio de correo, lo que daña a clientes y reputación</td>
+<td>Reputación</td>
+<td>SPF, DKIM y DMARC</td>
+</tr>
+<tr class="odd">
+<td>T20</td>
+<td>E4</td>
+<td><strong>D</strong></td>
+<td>Una caída de la pasarela impide cobrar, lo que para las ventas</td>
+<td>A11 (D)</td>
+<td>Mensajes claros, reintentos, plan alternativo</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="z4-panel-de-administración-e3-p3-f8-f9" class="level3">
+<h3 class="anchored" data-anchor-id="z4-panel-de-administración-e3-p3-f8-f9">Z4 · Panel de administración (E3, P3, F8, F9)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elem.</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y prop.</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T21</td>
+<td>F8</td>
+<td><strong>S</strong></td>
+<td>Un atacante puede hacerse pasar por un empleado mediante <em>phishing</em> o credenciales robadas, porque el panel solo pide usuario y contraseña, lo que da acceso privilegiado</td>
+<td>A16 (C)</td>
+<td>MFA, formación, restringir por IP o VPN</td>
+</tr>
+<tr class="even">
+<td>T22</td>
+<td>P3</td>
+<td><strong>E</strong></td>
+<td>Un empleado de logística puede usar funciones de administración (cambiar precios, borrar usuarios), porque todos tienen el mismo rol, lo que altera el negocio</td>
+<td>A04 (I)</td>
+<td>Roles con mínimo privilegio</td>
+</tr>
+<tr class="odd">
+<td>T23</td>
+<td>P3</td>
+<td><strong>T</strong></td>
+<td>Un atacante con una sesión robada puede modificar precios o direcciones de envío, lo que causa pérdidas</td>
+<td>A04, A02 (I)</td>
+<td>MFA en acciones sensibles, expiración de sesión</td>
+</tr>
+<tr class="even">
+<td>T24</td>
+<td>P3</td>
+<td><strong>R</strong></td>
+<td>Un empleado puede negar un cambio, porque las cuentas se comparten y no hay registro, lo que impide investigar</td>
+<td>A02 (trazabilidad)</td>
+<td>Cuentas individuales y logs de auditoría</td>
+</tr>
+<tr class="odd">
+<td>T25</td>
+<td>P3</td>
+<td><strong>I</strong></td>
+<td>Un atacante puede enumerar usuarios o ver datos de clientes si alcanza el panel, porque está expuesto a internet</td>
+<td>A01 (C)</td>
+<td>No exponer el panel o restringirlo</td>
+</tr>
+<tr class="even">
+<td>T26</td>
+<td>P3</td>
+<td><strong>D</strong></td>
+<td>Un atacante puede provocar el bloqueo de cuentas del personal con intentos fallidos, lo que impide gestionar pedidos</td>
+<td>A10 (D)</td>
+<td>Bloqueo inteligente, MFA</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="z5-chatbot-p4-e6-f10-f11-f12" class="level3">
+<h3 class="anchored" data-anchor-id="z5-chatbot-p4-e6-f10-f11-f12">Z5 · Chatbot (P4, E6, F10, F11, F12)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elem.</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y prop.</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T27</td>
+<td>F10</td>
+<td><strong>T</strong></td>
+<td>Un usuario puede enviar instrucciones maliciosas que alteran el comportamiento del chatbot (<em>prompt injection</em>), lo que lo hace actuar fuera de lo previsto</td>
+<td>A18 (I)</td>
+<td>Separar instrucciones y datos; limitar capacidades; validar salidas</td>
+</tr>
+<tr class="even">
+<td>T28</td>
+<td>F12</td>
+<td><strong>E</strong></td>
+<td>El chatbot puede consultar pedidos de cualquier cliente, porque la API no comprueba la identidad del usuario que pregunta, lo que filtra datos ajenos</td>
+<td>A01, A02 (C)</td>
+<td>Pasar la identidad del usuario y autorizar por usuario</td>
+</tr>
+<tr class="odd">
+<td>T29</td>
+<td>F11</td>
+<td><strong>I</strong></td>
+<td>Se pueden enviar al proveedor del LLM datos personales innecesarios, lo que los expone a un tercero</td>
+<td>A06, A01 (C)</td>
+<td>Minimizar o anonimizar el contexto; acuerdos con el proveedor</td>
+</tr>
+<tr class="even">
+<td>T30</td>
+<td>P4</td>
+<td><strong>I</strong></td>
+<td>Un usuario puede extraer el <em>prompt</em> de sistema con preguntas, lo que revela configuración y posibles secretos</td>
+<td>A18 (C)</td>
+<td>No incluir secretos en el <em>prompt</em></td>
+</tr>
+<tr class="odd">
+<td>T31</td>
+<td>P4</td>
+<td><strong>D</strong></td>
+<td>Un usuario puede abusar del chatbot para agotar la cuota o generar costes, lo que deja el servicio sin capacidad</td>
+<td>A10 (D)</td>
+<td>Límites por usuario y presupuesto</td>
+</tr>
+<tr class="even">
+<td>T32</td>
+<td>P4</td>
+<td><strong>R</strong></td>
+<td>Sin registro adecuado de conversaciones y acciones, no se puede investigar un abuso (a equilibrar con la minimización de datos del RGPD)</td>
+<td>A06 (trazabilidad)</td>
+<td>Registro mínimo y justificado de acciones</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="z6-app-móvil-y-copias-de-seguridad-e2-f3-s2-f13" class="level3">
+<h3 class="anchored" data-anchor-id="z6-app-móvil-y-copias-de-seguridad-e2-f3-s2-f13">Z6 · App móvil y copias de seguridad (E2, F3, S2, F13)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Elem.</th>
+<th>STRIDE</th>
+<th>Amenaza</th>
+<th>Activo y prop.</th>
+<th>Idea de mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T33</td>
+<td>E2</td>
+<td><strong>I</strong></td>
+<td>Un atacante puede analizar el binario de la app y extraer claves o <em>endpoints</em> internos incrustados, lo que facilita ataques a la API</td>
+<td>A08, A15 (C)</td>
+<td>No incrustar secretos en la app</td>
+</tr>
+<tr class="even">
+<td>T34</td>
+<td>F3</td>
+<td><strong>T</strong></td>
+<td>Un atacante puede interceptar y modificar el tráfico de la app con un proxy, lo que altera peticiones</td>
+<td>A02 (I)</td>
+<td>TLS, validación en el servidor, <em>certificate pinning</em> como refuerzo</td>
+</tr>
+<tr class="odd">
+<td>T35</td>
+<td>E2</td>
+<td><strong>S</strong></td>
+<td>Un atacante puede publicar una app falsa que imita a la de TiendaLocal y roba credenciales, lo que daña a clientes y reputación</td>
+<td>A08, A01 (C)</td>
+<td>Vigilancia de tiendas de apps; comunicar solo canales oficiales</td>
+</tr>
+<tr class="even">
+<td>T36</td>
+<td>S2</td>
+<td><strong>I</strong></td>
+<td>Un atacante puede acceder al almacenamiento de copias, porque las credenciales son débiles o está mal configurado, lo que expone toda la base de datos</td>
+<td>A14 (C)</td>
+<td>Cifrado de copias, credenciales separadas, MFA</td>
+</tr>
+<tr class="odd">
+<td>T37</td>
+<td>S2</td>
+<td><strong>T</strong></td>
+<td>Un atacante puede modificar o borrar las copias antes de lanzar un <em>ransomware</em>, lo que impide recuperarse</td>
+<td>A14 (I/D)</td>
+<td>Copias inmutables o desconectadas, versionado</td>
+</tr>
+<tr class="even">
+<td>T38</td>
+<td>F13</td>
+<td><strong>D</strong></td>
+<td>Las copias pueden no ser restaurables porque nunca se ha probado la restauración, lo que impide recuperar el servicio tras un incidente</td>
+<td>A14 (D)</td>
+<td>Pruebas periódicas de restauración</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="puntos-que-conviene-destacar-1" class="level3">
+<h3 class="anchored" data-anchor-id="puntos-que-conviene-destacar-1">Puntos que conviene destacar</h3>
+<ol type="1">
+<li><strong>El webhook (F6) genera seis amenazas por sí solo.</strong> Es un buen recordatorio de que los flujos que cruzan fronteras son los más fértiles.</li>
+<li><strong>La letra R (repudio) suele aparecer poco</strong> (aquí T06, T13, T24, T32). Es la que más cuesta al alumnado y casi siempre se resuelve con <strong>registros de auditoría</strong>.</li>
+<li><strong>Las amenazas internas y no maliciosas importan</strong>: T22 (rol único), T24 (cuentas compartidas), T38 (copias no probadas).</li>
+<li><strong>El chatbot (Z5)</strong> muestra cómo STRIDE sigue sirviendo con tecnologías nuevas: <em>prompt injection</em> es <strong>T</strong>, un chatbot con permisos excesivos es <strong>E</strong>.</li>
+<li><strong>Las amenazas se encadenan.</strong> Por ejemplo: T21 (phishing) → T23 (modificar precios) → T24 (sin trazabilidad). Es el mejor ejemplo para el reto de cadenas.</li>
+<li><strong>Varias amenazas se resuelven con el mismo control</strong> (autorización por usuario, registros de auditoría, gestión de secretos). Es la antesala de la sesión 6 y de los requisitos en la UD4.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="b.6-notas-para-tu-primer-año" class="level2">
+<h2 class="anchored" data-anchor-id="b.6-notas-para-tu-primer-año">B.6 Notas para tu primer año</h2>
+<ul>
+<li><strong>No corrijas en exceso la letra STRIDE.</strong> Es una guía, no un examen. Si la amenaza está bien redactada y es real, vale aunque la categoría sea discutible.</li>
+<li><strong>Prioriza la calidad de la redacción.</strong> Una amenaza bien escrita se convierte fácilmente en un requisito; una vaga, no. Si solo puedes revisar algo, revisa eso.</li>
+<li><strong>Controla el reloj del taller.</strong> Cuarenta minutos pasan rápido. Avisa a los 20 y a los 35 minutos.</li>
+<li><strong>Hay que preparar el registro compartido antes de la sesión.</strong> Una hoja de cálculo con una pestaña por zona y las columnas de la plantilla evita el caos al final.</li>
+<li><strong>Si dos grupos tienen la misma zona, aprovéchalo.</strong> Comparar lo que ha visto cada uno es la mejor demostración de por qué se trabaja en equipo y se revisa (pregunta 4 del modelado de amenazas).</li>
+<li><strong>Anticipa la pregunta “¿y cómo sé que no se me ha olvidado nada?”.</strong> Respuesta preparada: <em>“No lo sabes: no existe un modelo completo. Por eso es un documento vivo que se revisa cuando el sistema cambia, y por eso se trabaja con método y en equipo.”</em></li>
+<li><strong>Para tu propia preparación:</strong> haz tú el ejercicio de una zona antes de la sesión. Te dará una idea realista de cuánto cuesta y de dónde se atascarán.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
