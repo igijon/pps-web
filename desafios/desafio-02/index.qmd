@@ -12,12 +12,12 @@ Cada pareja es un equipo de seguridad con una misión concreta. Al finalizar, to
 
 | Pareja | Equipo | Misión |
 |---|---|---|
-| 1 | Web y autenticación | Investigar accesos, sesiones y suplantación |
-| 2 | API y base de datos | Investigar exposición y manipulación de datos |
-| 3 | Pagos y terceros | Investigar pasarela, webhooks y correo |
-| 4 | Administración | Investigar privilegios y abuso de permisos |
-| 5 y 7 | Chatbot e IA | Investigar riesgos del LLM y acceso a pedidos |
-| 6 | Móvil y backups | Investigar tokens, copias y accesos |
+| Ismael y Jorge B | Web y autenticación | Investigar accesos, sesiones y suplantación | 
+| Juan Ramón, David y Jaime | API y base de datos | Investigar exposición y manipulación de datos | 
+| Dani, Iván, Angely, Virginia | Pagos y terceros | Investigar pasarela, webhooks y correo | 
+| Javier y Christian | Administración | Investigar privilegios y abuso de permisos | 
+| Carla y Carmelo | Chatbot e IA | Investigar riesgos del LLM y acceso a pedidos | 
+| Álvaro y Jorge Herrera | Móvil y backups | Investigar tokens, copias y accesos | 
 
 ## 6 rondas de investigación
 
