@@ -464,9 +464,11 @@ Un DFD muestra **cómo se mueven los datos** por el sistema. Usa cinco elementos
 4. Dibujad los **flujos** y etiquetadlos.
 5. Trazad las **fronteras de confianza**.
 6. Marcad los **puntos de entrada** (por ejemplo, con una estrella).
+  
+
 ::: {.callout-tip}
 ## Herramientas
-Valen papel y pizarra. Si queréis una herramienta, **diagrams.net** (antes draw.io) es gratuita. Si en la sesión 5 vais a usar **OWASP Threat Dragon**, podéis dibujar el DFD directamente en ella.
+Valen papel y pizarra. Si queréis una herramienta, **diagrams.net** (antes draw.io) es gratuita. 
 :::
  
 ---
